@@ -1,0 +1,62 @@
+---
+import { site_title, site_description, resume_pdf } from '../data/meta';
+---
+
+<section class="relative overflow-hidden bg-canvas py-20 md:py-28 px-4 md:px-6 lg:px-8 border-b border-hairline" id="hero">
+  <!-- Brand Mesh Gradient Backdrop -->
+  <div class="absolute inset-0 -z-10 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle at 10% 20%, rgba(0, 124, 240, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(255, 0, 128, 0.15) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(80, 227, 194, 0.15) 0%, transparent 50%); filter: blur(40px);"></div>
+  
+  <div class="max-w-[1400px] mx-auto flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+    <!-- Left Hero Text & Actions -->
+    <div class="flex-1 flex flex-col gap-6 text-left">
+      <div class="inline-block px-3 py-1 rounded-full bg-canvas-soft border border-hairline w-fit">
+        <span class="text-xs font-mono uppercase tracking-widest text-body">Mohd Abdullah</span>
+      </div>
+      
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tighter text-ink leading-tight">
+        Hi, I'm Mohd Abdullah.<br/> I build things that see, move, and think.
+      </h1>
+      
+      <p class="text-body max-w-2xl text-lg md:text-xl leading-relaxed">
+        Autonomous robots, computer vision pipelines, and the software that ties them together.<br/><br/>
+        Electronics undergrad @ ANDC, University of Delhi (2024–2028).
+      </p>
+      
+      <div class="flex flex-wrap items-center gap-4 mt-2">
+        <a href="#projects" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-on-primary font-medium text-sm hover:bg-ink/90 transition-colors">
+          View Projects
+        </a>
+        <a href={resume_pdf} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-canvas text-ink border border-hairline font-medium text-sm shadow-level-1 hover:bg-canvas-soft transition-colors">
+          Resume
+        </a>
+        <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-canvas text-ink border border-hairline font-medium text-sm shadow-level-1 hover:bg-canvas-soft transition-colors">
+          Contact
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Profile Photo -->
+    <div class="shrink-0 flex flex-col items-center">
+      <div class="relative group">
+        <!-- Ambient decorative blur -->
+        <div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-link/20 via-cyan/20 to-highlight-pink/20 blur-xl opacity-70 group-hover:opacity-100 transition-opacity"></div>
+        
+        <!-- Photo Container -->
+        <div class="relative w-52 h-52 sm:w-60 sm:h-60 lg:w-72 lg:h-72 rounded-2xl overflow-hidden border border-hairline bg-canvas shadow-level-2">
+          <img 
+            src="/profile.png" 
+            alt="Mohd Abdullah — Electronics & Robotics Engineer" 
+            class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            loading="eager"
+          />
+        </div>
+      </div>
+      
+      <!-- Status Badge -->
+      <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas border border-hairline text-xs font-mono text-body shadow-level-1">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Open to Opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>

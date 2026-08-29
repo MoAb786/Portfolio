@@ -1,0 +1,94 @@
+---
+const skillCategories = [
+  {
+    category: "Robotics & Embedded",
+    items: [
+      "ROS 2 (Humble)",
+      "Navigation2 (Nav2)",
+      "SLAM Toolbox",
+      "Gazebo / RViz2",
+      "Raspberry Pi 4 / Pico 2W",
+      "LiDAR, IMU",
+      "PID Control"
+    ]
+  },
+  {
+    category: "Machine Learning / AI",
+    items: [
+      "CNNs, EfficientNetB0",
+      "Vision Transformers (ViT-B16)",
+      "U-Net (segmentation)",
+      "YOLOv11s",
+      "Transfer Learning, Ensemble Learning",
+      "RAG",
+      "TensorFlow / Keras"
+    ]
+  },
+  {
+    category: "Web & Backend",
+    items: [
+      "Django, FastAPI",
+      "PostgreSQL, MySQL",
+      "REST APIs, Notion API",
+      "Google Apps Script",
+      "Astro, Tailwind CSS"
+    ]
+  },
+  {
+    category: "Programming",
+    items: [
+      "Python",
+      "C++",
+      "JavaScript",
+      "PHP",
+      "SQL"
+    ]
+  },
+  {
+    category: "Tools & Platforms",
+    items: [
+      "Git / GitHub",
+      "Linux / Ubuntu",
+      "OpenCV",
+      "Label Studio",
+      "VS Code"
+    ]
+  }
+];
+---
+
+<section class="bg-canvas py-20 px-4 md:px-6 lg:px-8 border-b border-hairline" id="skills">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-mute mb-2">Capabilities</p>
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-ink">Technical Stack.</h2>
+      </div>
+      <p class="text-sm text-body font-mono max-w-md">
+        Spanning hardware interfaces, deep neural network training, and production web deployment.
+      </p>
+    </div>
+
+    <!-- Dense Table / Specification Layout (not generic card pills) -->
+    <div class="border border-hairline rounded-lg overflow-hidden divide-y divide-hairline bg-canvas shadow-level-1">
+      {skillCategories.map((group, idx) => (
+        <div class="flex flex-col md:flex-row items-start md:items-baseline p-5 md:p-6 hover:bg-canvas-soft transition-colors gap-3 md:gap-8">
+          <div class="w-full md:w-56 shrink-0 flex items-center justify-between md:block">
+           <span class="font-medium text-ink text-sm md:text-base">{group.category}</span>
+          </div>
+
+          <div class="flex-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-body">
+            {group.items.map((item, itemIdx) => (
+              <span class="inline-flex items-center">
+                <span class="text-ink font-mono text-xs md:text-sm">{item}</span>
+                {itemIdx < group.items.length - 1 && (
+                  <span class="text-hairline-strong ml-3 select-none" aria-hidden="true">/</span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

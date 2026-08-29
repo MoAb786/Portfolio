@@ -13,7 +13,6 @@ name: Mohd Abdullah
 role: Electronics Undergraduate — Robotics · Applied AI/ML · Full-Stack Development
 location: New Delhi, India
 email: ma2745984@gmail.com
-phone: +91-9027336046
 linkedin: https://www.linkedin.com/in/moab786/
 github: https://github.com/MoAb786
 resume_pdf: /resume/Mohd_Abdullah_Resume.pdf
@@ -276,7 +275,6 @@ Open to internships in Robotics, Embedded Systems, Software Engineering,
 and Applied AI/ML.
 
 Email: ma2745984@gmail.com
-Phone: +91-9027336046
 ```
 
 Links: GitHub · LinkedIn · Resume PDF (download button)

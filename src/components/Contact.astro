@@ -1,0 +1,60 @@
+---
+import { email, linkedin, resume_pdf } from '../data/meta';
+---
+
+<section class="bg-canvas-soft py-20 px-4 md:px-6 lg:px-8 border-b border-hairline" id="contact">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs uppercase tracking-widest text-mute mb-2">Get in Touch</p>
+      <h2 class="text-3xl md:text-5xl font-semibold tracking-tighter text-ink mb-6">
+        Let's build something together.
+      </h2>
+      <p class="text-base md:text-lg text-body mb-8 leading-relaxed">
+        Open to internships and opportunities in Robotics, Embedded Systems, Software Engineering, and Applied AI/ML.
+      </p>
+
+      <!-- Direct Contact Details -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        <a 
+          href={`mailto:${email}`}
+          class="flex flex-col p-5 bg-canvas border border-hairline rounded-lg shadow-level-1 hover:border-hairline-strong transition-colors group"
+        >
+          <span class="text-xs font-mono text-mute uppercase tracking-wider mb-1">Email</span>
+          <span class="text-base font-medium text-ink group-hover:text-link transition-colors">{email}</span>
+        </a>
+
+        <a 
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex flex-col p-5 bg-canvas border border-hairline rounded-lg shadow-level-1 hover:border-hairline-strong transition-colors group"
+        >
+          <span class="text-xs font-mono text-mute uppercase tracking-wider mb-1">LinkedIn</span>
+          <span class="text-base font-medium text-ink group-hover:text-link transition-colors">linkedin.com/in/moab786</span>
+        </a>
+      </div>
+
+      <!-- Action Button Row -->
+      <div class="flex flex-wrap items-center gap-4">
+        <a 
+          href={`mailto:${email}`} 
+          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-on-primary font-medium text-sm hover:bg-ink/90 transition-colors"
+        >
+          Send an Email
+        </a>
+        <a 
+          href={resume_pdf} 
+          download 
+          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-canvas text-ink border border-hairline font-medium text-sm shadow-level-1 hover:bg-canvas-soft transition-colors gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Resume PDF</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

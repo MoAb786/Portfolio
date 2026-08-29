@@ -1,0 +1,35 @@
+---
+const stats = [
+  { value: "91.19%", label: "test accuracy — skin cancer classification ensemble" },
+  { value: "82–87%", label: "detection accuracy — YOLOv11s lab equipment model" },
+  { value: "Top 10–30", label: "national ranking — e-Yantra Robotics Competition" },
+  { value: "2", label: "national-level research awards" }
+];
+---
+
+<section class="bg-canvas-soft py-20 px-4 md:px-6 lg:px-8 border-b border-hairline" id="about">
+  <div class="max-w-[1400px] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
+    <div class="lg:w-1/2 flex flex-col gap-6">
+      <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-ink">About.</h2>
+      <div class="text-body flex flex-col gap-4 text-base leading-relaxed">
+        <p>
+          I'm an Electronics undergraduate at Acharya Narendra Dev College, University of Delhi, working across robotics, computer vision, and full-stack development. My work spans building an autonomous indoor guide robot on ROS 2, training deep learning models for medical image classification, and shipping Django/FastAPI backends that real people use.
+        </p>
+        <p>
+          I like projects that force me to move between layers — from CAD and wiring to model training to the web dashboard someone actually clicks on. Currently serving as Website Head for the SPIE Student Chapter at ANDC, where I lead technical development for the chapter's web systems.
+        </p>
+      </div>
+    </div>
+    
+    <div class="lg:w-1/2 w-full flex flex-col justify-center">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {stats.map(stat => (
+          <div class="bg-canvas p-6 rounded-lg border border-hairline shadow-level-1">
+            <div class="text-3xl font-semibold tracking-tight text-ink mb-2">{stat.value}</div>
+            <div class="text-sm text-body leading-snug">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

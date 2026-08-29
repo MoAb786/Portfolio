@@ -1,0 +1,9 @@
+{
+  "id": "spie-website-member",
+  "role": "Website Member",
+  "org": "SPIE Student Chapter, ANDC",
+  "date": "2024–25",
+  "bullets": [
+    "Built the SPIE School Club registration system using Django."
+  ]
+}

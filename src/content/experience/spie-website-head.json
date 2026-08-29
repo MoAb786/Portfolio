@@ -1,0 +1,11 @@
+{
+  "id": "spie-website-head",
+  "role": "Website Head",
+  "org": "SPIE Student Chapter, ANDC",
+  "date": "2025–26",
+  "bullets": [
+    "Promoted from Website Member (2024–25); own the chapter's web systems and technical development.",
+    "Built and deployed SPIE Forms (PHP + MySQL), now live for internal data collection.",
+    "Built membership/renewal workflows (Google Apps Script) and the SPIE Events page."
+  ]
+}
