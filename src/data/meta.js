@@ -7,3 +7,6 @@ export const github = "https://github.com/MoAb786";
 export const resume_pdf = "/resume/Mohd_Abdullah_Resume.pdf";
 export const site_title = "Mohd Abdullah — Robotics & AI/ML Engineer";
 export const site_description = "Electronics undergraduate building autonomous robots, computer vision systems, and full-stack applications.";
+export const site_url = "https://portfolio.moab.workers.dev";
+export const og_image = "/og-image.png";
+
