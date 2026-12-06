@@ -1,179 +1,185 @@
 ---
-const skillCategories = [
+const pillars = [
   {
-    layer: "hardware",
-    category: "Robotics & Embedded",
-    items: [
-      "ROS 2 (Humble)",
-      "Navigation2 (Nav2)",
-      "SLAM Toolbox",
-      "Gazebo / RViz2",
-      "Raspberry Pi 4 / Pico 2W",
-      "LiDAR, IMU",
-      "PID Control"
-    ]
+    id: "robotics",
+    num: "01",
+    meta: "01 · 7 tools",
+    title: "Robotics & Embedded",
+    bg: "bg-[#4d6ef5]",
+    text: "text-paper",
+    subText: "text-paper/85",
+    symbol: "circle",
+    summary: "ROS 2 Humble, Nav2, SLAM Toolbox, Gazebo/RViz2, RPi 4 & Pico 2W, LiDAR/IMU, PID Control.",
+    tools: ["ROS 2 (Humble)", "Navigation2 (Nav2)", "SLAM Toolbox", "Gazebo / RViz2", "Raspberry Pi 4 / Pico 2W", "LiDAR, IMU", "PID Control"]
   },
   {
-    layer: "vision",
-    category: "Machine Learning / AI",
-    items: [
-      "CNNs, EfficientNetB0",
-      "Vision Transformers (ViT-B16)",
-      "U-Net (segmentation)",
-      "YOLOv11s",
-      "Transfer Learning, Ensemble Learning",
-      "RAG",
-      "TensorFlow / Keras"
-    ]
+    id: "vision",
+    num: "02",
+    meta: "02 · 7 tools",
+    title: "Machine Learning / AI",
+    bg: "bg-[#f25c2a]",
+    text: "text-ink",
+    subText: "text-ink/85",
+    symbol: "split",
+    summary: "CNNs, EfficientNetB0, ViT-B16, U-Net segmentation, YOLOv11s, Ensemble Learning, RAG, TensorFlow.",
+    tools: ["CNNs, EfficientNetB0", "Vision Transformers (ViT-B16)", "U-Net (segmentation)", "YOLOv11s", "Transfer & Ensemble Learning", "RAG", "TensorFlow / Keras"]
   },
   {
-    layer: "web",
-    category: "Web & Backend",
-    items: [
-      "Django, FastAPI",
-      "PostgreSQL, MySQL",
-      "REST APIs, Notion API",
-      "Google Apps Script",
-      "Astro, Tailwind CSS"
-    ]
+    id: "web",
+    num: "03",
+    meta: "03 · 5 tools",
+    title: "Web & Backend",
+    bg: "bg-[#f69fe0]",
+    text: "text-ink",
+    subText: "text-ink/85",
+    symbol: "quad",
+    summary: "Django, FastAPI, PostgreSQL, MySQL, REST & Notion APIs, Google Apps Script, Astro, Tailwind.",
+    tools: ["Django, FastAPI", "PostgreSQL, MySQL", "REST APIs, Notion API", "Google Apps Script", "Astro, Tailwind CSS"]
   },
   {
-    layer: "hardware web vision",
-    category: "Programming",
-    items: [
-      "Python",
-      "C++",
-      "JavaScript",
-      "PHP",
-      "SQL"
-    ]
-  },
-  {
-    layer: "hardware vision web",
-    category: "Tools & Platforms",
-    items: [
-      "Git / GitHub",
-      "Linux / Ubuntu",
-      "OpenCV",
-      "Label Studio",
-      "VS Code"
-    ]
+    id: "core",
+    num: "04",
+    meta: "04 · 10 tools",
+    title: "Languages & Tooling",
+    bg: "bg-[#8ae09c]",
+    text: "text-ink",
+    subText: "text-ink/85",
+    symbol: "burst",
+    summary: "Python, C++, JavaScript, PHP, SQL · Git/GitHub, Linux/Ubuntu, OpenCV, Label Studio, VS Code.",
+    tools: ["Python", "C++", "JavaScript", "PHP", "SQL", "Git / GitHub", "Linux / Ubuntu", "OpenCV", "Label Studio", "VS Code"]
   }
 ];
 ---
 
-<section class="bg-paper pt-12 pb-14 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24 px-5 md:px-8 border-t border-rule" id="skills">
-  <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
-    <!-- Left Editorial Column + Interactive Stepped Stack -->
-    <div class="reveal lg:col-span-4 flex flex-col justify-between gap-6 sm:gap-8">
-      <div>
+<section class="bg-paper pt-8 pb-14 sm:pt-12 sm:pb-20 md:pt-14 md:pb-24 px-5 md:px-8 border-t border-rule" id="skills">
+  <div class="max-w-[1280px] mx-auto">
+    <!-- Lexington-style Editorial Header -->
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-end mb-8 sm:mb-10">
+      <div class="lg:col-span-7">
         <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
           Capabilities
         </p>
-        <h2 class="text-2xl sm:text-4xl font-medium tracking-[-0.025em] leading-[1.1] text-ink">
-          Tools across the{' '}
-          <span class="font-serif italic font-normal">entire stack.</span>
+        <h2 class="text-[1.85rem] sm:text-[2.6rem] md:text-[3.1rem] font-medium tracking-[-0.03em] leading-[1.06] text-ink">
+          Four disciplines,{' '}
+          <span class="font-serif italic font-normal">one engineering stack.</span>
         </h2>
-        <p class="mt-3 sm:mt-4 text-[13.5px] sm:text-[0.95rem] text-ink-body leading-relaxed">
-          From hardware wiring and ROS 2 navigation nodes to deep vision pipelines and production web APIs.
-        </p>
       </div>
-
-      <!-- Interactive Stepped Stack Motif (hover or click to highlight matching tools) -->
-      <div class="hidden lg:flex flex-col items-start pt-2 max-w-[300px]" id="stack-layers">
-        <button
-          type="button"
-          data-layer-btn="hardware"
-          aria-pressed="false"
-          class="layer-btn w-[78%] px-4 py-2.5 rounded-t-[6px] border border-ink bg-paper flex items-center justify-between text-xs cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#171707]"
-        >
-          <span class="font-medium text-ink">Hardware &amp; Sensors</span>
-          <span class="font-mono text-[11px] text-ink-mute">01</span>
-        </button>
-        <button
-          type="button"
-          data-layer-btn="vision"
-          aria-pressed="false"
-          class="layer-btn -mt-px w-[90%] px-4 py-2.5 rounded-tr-[6px] border border-ink bg-pastel-lavender flex items-center justify-between text-xs cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#171707]"
-        >
-          <span class="font-medium text-ink">Vision &amp; Models</span>
-          <span class="font-mono text-[11px] text-ink-body">02</span>
-        </button>
-        <button
-          type="button"
-          data-layer-btn="web"
-          aria-pressed="false"
-          class="layer-btn -mt-px w-full px-4 py-3 rounded-b-[6px] rounded-tr-[6px] border border-ink bg-pastel-sage flex items-center justify-between text-sm cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#171707]"
-        >
-          <span class="font-medium text-ink">Production Systems</span>
-          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-ink text-paper text-[10px]">✓</span>
-        </button>
-        <p class="mt-2.5 text-[11px] font-mono text-ink-mute">
-          Hover or click a layer to highlight matching tools →
+      <div class="lg:col-span-5 lg:pb-1">
+        <p class="text-[13.5px] sm:text-sm text-ink-body leading-relaxed">
+          From embedded firmware and sensor fusion to deep vision training and full-stack web APIs. Select any pillar below to inspect its toolset.
         </p>
       </div>
     </div>
 
-    <!-- Right Specification Index -->
-    <div class="lg:col-span-8 divide-y divide-rule border-y border-rule">
-      {skillCategories.map((group, idx) => (
-        <div
-          data-skill-row
-          data-skill-layers={group.layer}
-          style={`--reveal-delay: ${idx * 45}ms;`}
-          class="reveal py-4 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline transition-opacity duration-200"
+    <!-- Flush 4-Column Color Pillars (Image 2 inspiration: gap-0, no card borders, geometric corner marks) -->
+    <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 overflow-hidden">
+      {pillars.map((pillar, idx) => (
+        <button
+          type="button"
+          data-pillar-btn={pillar.id}
+          aria-expanded={idx === 0 ? 'true' : 'false'}
+          class={`pillar-btn group text-left ${pillar.bg} ${pillar.text} p-6 sm:p-7 min-h-[230px] sm:min-h-[310px] flex flex-col justify-between transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
         >
-          <h3 class="sm:col-span-4 text-[13px] sm:text-sm font-medium text-ink">
-            {group.category}
-          </h3>
-          <p class="sm:col-span-8 text-[13.5px] sm:text-[0.94rem] text-ink-body leading-relaxed">
-            {group.items.join(' · ')}
-          </p>
-        </div>
+          <!-- Top Meta & Geometric Symbol -->
+          <div class="flex items-start justify-between gap-4 w-full">
+            <span class={`font-mono text-[11px] sm:text-xs ${pillar.subText}`}>
+              {pillar.meta}
+            </span>
+
+            <span class="text-ink shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">
+              {pillar.symbol === 'circle' && (
+                <svg class="w-8 h-8" viewBox="0 0 32 32" fill="currentColor">
+                  <circle cx="16" cy="16" r="13" />
+                </svg>
+              )}
+              {pillar.symbol === 'split' && (
+                <svg class="w-8 h-8" viewBox="0 0 32 32" fill="currentColor">
+                  <circle cx="16" cy="16" r="13" />
+                  <rect x="3" y="15" width="26" height="2.2" fill="#f25c2a" />
+                </svg>
+              )}
+              {pillar.symbol === 'quad' && (
+                <svg class="w-8 h-8" viewBox="0 0 32 32" fill="currentColor">
+                  <circle cx="10" cy="10" r="5" />
+                  <circle cx="22" cy="10" r="5" />
+                  <circle cx="10" cy="22" r="5" />
+                  <circle cx="22" cy="22" r="5" />
+                </svg>
+              )}
+              {pillar.symbol === 'burst' && (
+                <svg class="w-8 h-8" viewBox="0 0 32 32" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                  <line x1="16" y1="3" x2="16" y2="29" />
+                  <line x1="3" y1="16" x2="29" y2="16" />
+                  <line x1="6.8" y1="6.8" x2="25.2" y2="25.2" />
+                  <line x1="25.2" y1="6.8" x2="6.8" y2="25.2" />
+                </svg>
+              )}
+            </span>
+          </div>
+
+          <!-- Bottom Title & Summary -->
+          <div class="mt-10">
+            <h3 class="text-xl sm:text-[1.45rem] font-medium tracking-[-0.02em] leading-tight mb-2">
+              {pillar.title}
+            </h3>
+            <p class={`text-[12.5px] sm:text-[13px] leading-relaxed ${pillar.subText}`}>
+              {pillar.summary}
+            </p>
+          </div>
+        </button>
       ))}
+    </div>
+
+    <!-- Open Interactive Tool Index Bar (NO box wrapper — crisp hairline strip below pillars) -->
+    <div class="border-b border-rule py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="pillar-active-num" class="font-mono text-xs px-2 py-0.5 bg-ink text-paper">01</span>
+        <span id="pillar-active-title" class="text-xs sm:text-sm font-medium text-ink">Robotics &amp; Embedded</span>
+      </div>
+
+      <p id="pillar-active-tools" class="font-mono text-[12px] sm:text-[13px] text-ink-body leading-relaxed">
+        {pillars[0].tools.join('  ·  ')}
+      </p>
     </div>
   </div>
 </section>
 
+<script id="pillars-data" type="application/json" set:html={JSON.stringify(pillars)} />
+
 <script>
-  const layerBtns = document.querySelectorAll<HTMLButtonElement>('[data-layer-btn]');
-  const skillRows = document.querySelectorAll<HTMLElement>('[data-skill-row]');
-  let lockedLayer: string | null = null;
+  interface Pillar {
+    id: string;
+    num: string;
+    title: string;
+    tools: string[];
+  }
 
-  function applyLayerHighlight(layer: string | null) {
-    skillRows.forEach(row => {
-      if (!layer) {
-        row.classList.remove('opacity-35');
-        return;
-      }
-      const layers = (row.getAttribute('data-skill-layers') || '').split(' ');
-      row.classList.toggle('opacity-35', !layers.includes(layer));
-    });
+  const pDataEl = document.getElementById('pillars-data');
+  const pillarsData: Pillar[] = pDataEl ? JSON.parse(pDataEl.textContent || '[]') : [];
+  const pillarBtns = document.querySelectorAll<HTMLButtonElement>('[data-pillar-btn]');
+  const numEl = document.getElementById('pillar-active-num');
+  const titleEl = document.getElementById('pillar-active-title');
+  const toolsEl = document.getElementById('pillar-active-tools');
 
-    layerBtns.forEach(btn => {
-      const btnLayer = btn.getAttribute('data-layer-btn');
-      const isSelected = lockedLayer === btnLayer;
-      btn.setAttribute('aria-pressed', String(isSelected));
-      btn.classList.toggle('translate-x-1', isSelected);
-      btn.classList.toggle('shadow-[3px_3px_0_0_#171707]', isSelected);
+  function activatePillar(id: string) {
+    const item = pillarsData.find(p => p.id === id);
+    if (!item) return;
+
+    if (numEl) numEl.textContent = item.num;
+    if (titleEl) titleEl.textContent = item.title;
+    if (toolsEl) toolsEl.textContent = item.tools.join('  ·  ');
+
+    pillarBtns.forEach(btn => {
+      const active = btn.getAttribute('data-pillar-btn') === id;
+      btn.setAttribute('aria-expanded', String(active));
+      btn.classList.toggle('opacity-80', !active);
     });
   }
 
-  layerBtns.forEach(btn => {
-    const layer = btn.getAttribute('data-layer-btn');
-    if (!layer) return;
-
-    btn.addEventListener('mouseenter', () => {
-      if (!lockedLayer) applyLayerHighlight(layer);
-    });
-
-    btn.addEventListener('mouseleave', () => {
-      if (!lockedLayer) applyLayerHighlight(null);
-    });
-
-    btn.addEventListener('click', () => {
-      lockedLayer = lockedLayer === layer ? null : layer;
-      applyLayerHighlight(lockedLayer);
-    });
+  pillarBtns.forEach(btn => {
+    const id = btn.getAttribute('data-pillar-btn');
+    if (!id) return;
+    btn.addEventListener('mouseenter', () => activatePillar(id));
+    btn.addEventListener('click', () => activatePillar(id));
   });
 </script>

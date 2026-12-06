@@ -3,8 +3,8 @@ import { resume_pdf, github } from '../data/meta';
 import Logo from './Logo.astro';
 
 const navLinks = [
-  { href: '#projects', label: 'Selected Work' },
   { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Selected Work' },
   { href: '#skills', label: 'Capabilities' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
@@ -142,9 +142,9 @@ const navLinks = [
     updateProgress();
   }
 
-  // Active nav section tracking
+  // Active nav section tracking (includes #hero to clear underline at top)
   const navItems = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
-  const sectionIds = Array.from(navItems).map(a => a.getAttribute('data-nav-link') || '').filter(Boolean);
+  const sectionIds = ['hero', ...Array.from(navItems).map(a => a.getAttribute('data-nav-link') || '').filter(Boolean)];
   const sections = sectionIds.map(id => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
 
   if (sections.length && 'IntersectionObserver' in window) {
@@ -154,7 +154,7 @@ const navLinks = [
           if (entry.isIntersecting) {
             const id = entry.target.id;
             navItems.forEach(a => {
-              const isMatch = a.getAttribute('data-nav-link') === id;
+              const isMatch = id !== 'hero' && a.getAttribute('data-nav-link') === id;
               a.classList.toggle('text-ink', isMatch);
               a.classList.toggle('underline', isMatch);
               a.classList.toggle('decoration-ink', isMatch);

@@ -2,15 +2,23 @@
 import { name, github, linkedin, email, resume_pdf, location } from '../data/meta';
 ---
 
-<footer class="bg-charcoal text-paper pb-12 px-5 md:px-8">
-  <div class="max-w-[1280px] mx-auto">
+<footer class="relative bg-charcoal text-paper pt-12 pb-12 px-5 md:px-8">
+  <div class="max-w-[1280px] mx-auto relative">
+    <!-- Signature 4-Color Bookmark Seam at top of dark footer -->
+    <div class="absolute -top-12 left-8 sm:left-24 flex h-2.5 w-48 sm:w-72" aria-hidden="true">
+      <span class="flex-1 bg-strip-violet"></span>
+      <span class="flex-1 bg-strip-sky"></span>
+      <span class="flex-1 bg-strip-yellow"></span>
+      <span class="flex-1 bg-strip-coral"></span>
+    </div>
+
     <!-- Sparse 3-Column Utility Grid -->
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 pb-12 max-w-2xl text-sm">
       <div>
         <p class="text-xs font-medium text-paper/45 mb-3">Sections</p>
         <ul class="space-y-2 text-paper/85">
-          <li><a href="#projects" class="hover:text-paper hover:underline underline-offset-4">Selected Work</a></li>
           <li><a href="#about" class="hover:text-paper hover:underline underline-offset-4">About</a></li>
+          <li><a href="#projects" class="hover:text-paper hover:underline underline-offset-4">Selected Work</a></li>
           <li><a href="#skills" class="hover:text-paper hover:underline underline-offset-4">Capabilities</a></li>
           <li><a href="#experience" class="hover:text-paper hover:underline underline-offset-4">Experience</a></li>
         </ul>
@@ -38,7 +46,7 @@ import { name, github, linkedin, email, resume_pdf, location } from '../data/met
 
     <!-- Bottom Rule & Social Icons -->
     <div class="pt-7 border-t border-charcoal-rule flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-paper/55">
-      <p>© {new Date().getFullYear()} {name}. Built with Astro & Tailwind CSS.</p>
+      <p>© {new Date().getFullYear()} {name}. Built with Astro &amp; Tailwind CSS.</p>
 
       <div class="flex items-center gap-5 text-paper/80">
         <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-paper transition-colors">

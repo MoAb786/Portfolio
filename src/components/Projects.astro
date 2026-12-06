@@ -9,33 +9,16 @@ const sortedProjects = [...allProjects].sort((a, b) => {
   return (indexA === -1 ? 99 : indexA) - (indexB === -1 ? 99 : indexB);
 });
 
-const cardStyles: Record<string, { span: string; bg: string; eyebrow: string }> = {
-  'megatron': {
-    span: 'md:col-span-7',
-    bg: 'bg-pastel-sage',
-    eyebrow: 'Robotics · Shodh Udaan 2.0 Award',
-  },
-  'lab-management-system': {
-    span: 'md:col-span-5',
-    bg: 'bg-pastel-lavender',
-    eyebrow: 'Vision + Web · 2× Award Winner',
-  },
-  'skin-cancer-classification': {
-    span: 'md:col-span-4',
-    bg: 'bg-pastel-blue',
-    eyebrow: 'Medical AI · 91.19% Accuracy',
-  },
-  'eyantra-holo-battalion': {
-    span: 'md:col-span-4',
-    bg: 'bg-pastel-tan',
-    eyebrow: 'Multi-Robot · IIT Bombay',
-  },
-  'flowops': {
-    span: 'md:col-span-4',
-    bg: 'bg-pastel-blush',
-    eyebrow: 'AI Automation · Hackathon',
-  },
+const cardEyebrows: Record<string, string> = {
+  'megatron': 'Robotics · Shodh Udaan 2.0 Award',
+  'lab-management-system': 'Vision + Web · 2× Award Winner',
+  'skin-cancer-classification': 'Medical AI · 91.19% Accuracy',
+  'eyantra-holo-battalion': 'Multi-Robot · IIT Bombay',
+  'flowops': 'AI Automation · Hackathon',
 };
+
+const spotlightProjects = sortedProjects.slice(0, 2);
+const archiveProjects = sortedProjects.slice(2);
 
 const serializedProjects = sortedProjects.map((p, idx) => ({
   index: idx + 1,
@@ -56,8 +39,7 @@ const serializedProjects = sortedProjects.map((p, idx) => ({
   links: p.data.links || {},
   image: p.data.image || null,
   imageAlt: p.data.imageAlt || p.data.title,
-  eyebrow: cardStyles[p.id]?.eyebrow || p.data.context,
-  bgClass: cardStyles[p.id]?.bg || 'bg-paper-muted',
+  eyebrow: cardEyebrows[p.id] || p.data.context,
 }));
 
 const filters = [
@@ -68,30 +50,29 @@ const filters = [
 ];
 ---
 
-<section class="bg-paper pt-8 pb-14 sm:pt-10 sm:pb-20 md:pt-12 md:pb-24 px-5 md:px-8" id="projects">
+<section class="bg-paper pt-8 pb-14 sm:pt-12 sm:pb-20 md:pt-14 md:pb-24 px-5 md:px-8" id="projects">
   <div class="max-w-[1280px] mx-auto">
     <!-- Editorial Header -->
-    <div class="reveal text-center max-w-3xl mx-auto mb-8 sm:mb-10 md:mb-12">
-      <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
-        Selected Engineering
-      </p>
-      <h2 class="text-[1.75rem] sm:text-[2.6rem] md:text-[3.25rem] font-medium tracking-[-0.03em] leading-[1.1] sm:leading-[1.08] text-ink">
-        Built across hardware, vision, and{' '}
-        <span class="font-serif italic font-normal">real-world software.</span>
-      </h2>
-      <p class="mt-3 sm:mt-4 text-[13px] sm:text-base text-ink-body">
-        Click any project to open the full architecture notes and outcomes.
-      </p>
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+      <div class="max-w-2xl">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
+          Selected Engineering
+        </p>
+        <h2 class="text-[1.8rem] sm:text-[2.6rem] md:text-[3.1rem] font-medium tracking-[-0.03em] leading-[1.08] text-ink">
+          Built across hardware, vision, and{' '}
+          <span class="font-serif italic font-normal">real-world software.</span>
+        </h2>
+      </div>
 
       <!-- Interactive Domain Filter Tabs -->
-      <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Filter projects by domain">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by domain">
         {filters.map((f, idx) => (
           <button
             type="button"
             role="tab"
             data-filter={f.id}
             aria-selected={idx === 0 ? 'true' : 'false'}
-            class="filter-tab px-3.5 py-1.5 sm:px-4 rounded-full text-[11px] sm:text-sm font-medium border border-ink transition-colors cursor-pointer bg-paper text-ink hover:bg-paper-muted aria-selected:bg-ink aria-selected:text-paper aria-selected:hover:bg-ink/90"
+            class="filter-tab px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium border border-ink/30 transition-colors cursor-pointer bg-paper text-ink hover:border-ink aria-selected:bg-ink aria-selected:text-paper aria-selected:border-ink"
           >
             {f.label} <span class="opacity-65 ml-0.5">({f.count})</span>
           </button>
@@ -99,16 +80,10 @@ const filters = [
       </div>
     </div>
 
-    <!-- Asymmetric Pastel Bento Grid (100x-bot pattern) -->
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5">
-      {sortedProjects.map((project, idx) => {
-        const style = cardStyles[project.id] || {
-          span: 'md:col-span-6',
-          bg: 'bg-paper-muted',
-          eyebrow: project.data.context,
-        };
+    <!-- Top Row: 2-Column Open Hairline Gallery (Projects 01 & 02) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule border-t border-rule">
+      {spotlightProjects.map((project, idx) => {
         const domainsAttr = (project.data.domains || []).join(' ');
-        const isLead = project.id === 'megatron';
 
         return (
           <article
@@ -116,88 +91,148 @@ const filters = [
             data-project-id={project.id}
             data-domains={domainsAttr}
             style={`--reveal-delay: ${idx * 65}ms;`}
-            class={`reveal card-tactile ${style.span} ${style.bg} border border-ink rounded-[6px] p-5 sm:p-7 flex flex-col justify-between group/card`}
+            class="reveal group/card py-6 md:py-8 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
           >
             <div>
-              <!-- Top Category Label & Date -->
-              <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
-                <span class="text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] font-medium text-ink-body">
-                  {style.eyebrow}
-                </span>
-                <span class="text-[11px] sm:text-xs text-ink-mute shrink-0">{project.data.date}</span>
+              <div class="flex items-center justify-between gap-2 mb-3.5 text-[11px] font-mono uppercase tracking-[0.08em] text-ink-mute">
+                <span class="truncate">0{idx + 1} · {cardEyebrows[project.id] || project.data.context}</span>
+                <span class="whitespace-nowrap shrink-0">{project.data.date}</span>
               </div>
 
-              <!-- Framed Visual with Hover-Only Frosted Corner Pill -->
               {project.data.image && (
                 <button
                   type="button"
                   data-open-project={project.id}
                   aria-label={`Open case study for ${project.data.title}`}
-                  class={`relative block w-full mb-4 sm:mb-5 rounded-[4px] border border-ink bg-paper overflow-hidden cursor-pointer group ${
-                    isLead ? 'aspect-[16/9]' : 'aspect-[16/10]'
-                  }`}
+                  class="relative block w-full mb-4 bg-paper-muted overflow-hidden cursor-pointer aspect-[16/10]"
                 >
                   <img
                     src={project.data.image}
                     alt={project.data.imageAlt || project.data.title}
-                    class="w-full h-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    class="w-full h-full object-contain p-2 transition-transform duration-300 ease-out group-hover/card:scale-[1.03]"
                     loading="lazy"
                   />
                   <span
                     aria-hidden="true"
-                    class="pointer-events-none absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-paper/85 backdrop-blur-sm border border-ink/30 text-[11px] font-medium text-ink opacity-0 translate-y-1 transition-all duration-200 group-hover/card:opacity-100 group-hover/card:translate-y-0"
+                    class="pointer-events-none absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-paper/90 backdrop-blur-sm border border-ink/25 text-[11px] font-medium text-ink opacity-0 translate-y-1 transition-all duration-200 group-hover/card:opacity-100 group-hover/card:translate-y-0"
                   >
                     Case study ↗
                   </span>
                 </button>
               )}
 
-              <!-- Title & Summary -->
-              <h3 class={`${isLead ? 'text-xl sm:text-[1.75rem]' : 'text-[1.125rem] sm:text-[1.35rem]'} font-medium tracking-[-0.02em] leading-snug text-ink mb-2 sm:mb-2.5`}>
+              <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-ink mb-2">
                 {project.data.title}
               </h3>
 
-              <p class="text-[13px] sm:text-[0.94rem] text-ink-body leading-relaxed mb-4">
+              <p class="text-[13.5px] sm:text-[14.5px] text-ink-body leading-relaxed mb-4">
                 {project.data.short}
               </p>
 
               {project.data.awards && project.data.awards.length > 0 && (
-                <div class="mb-4 sm:mb-5 space-y-1.5">
+                <div class="mb-4 flex flex-wrap gap-1.5">
                   {project.data.awards.map(award => (
-                    <div class="inline-flex items-center gap-1.5 mr-1.5 px-2.5 py-1 rounded-[4px] border border-ink/25 bg-paper/75 text-[11px] sm:text-xs font-medium text-ink">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] bg-paper-muted border border-rule text-[11px] font-medium text-ink">
                       <span aria-hidden="true">★</span>
                       <span>{award}</span>
-                    </div>
+                    </span>
                   ))}
                 </div>
               )}
             </div>
 
-            <!-- Card Footer Actions (Underline + Arrow grammar) -->
-            <div class="pt-3.5 sm:pt-4 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3">
+            <div class="pt-2 flex items-center justify-between gap-3">
               <button
                 type="button"
                 data-open-project={project.id}
-                class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-ink underline underline-offset-4 decoration-ink/50 hover:decoration-ink transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-ink underline underline-offset-4 decoration-ink/50 hover:decoration-ink cursor-pointer"
               >
                 <span>Read case study</span>
                 <span aria-hidden="true">→</span>
               </button>
 
-              <div class="flex items-center gap-3 text-xs text-ink-body">
-                {project.data.links?.github ? (
-                  <a
-                    href={project.data.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink"
-                  >
-                    GitHub ↗
-                  </a>
-                ) : (
-                  <span>{project.data.tags.slice(0, 2).join(' · ')}</span>
-                )}
+              <span class="font-mono text-[11px] text-ink-mute">
+                {project.data.tags.slice(0, 3).join(' · ')}
+              </span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Open Editorial 3-Column Hairline Gallery (No card boxes!) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule border-y border-rule">
+      {archiveProjects.map((project, idx) => {
+        const domainsAttr = (project.data.domains || []).join(' ');
+        return (
+          <article
+            data-project-card
+            data-project-id={project.id}
+            data-domains={domainsAttr}
+            style={`--reveal-delay: ${(idx + 2) * 60}ms;`}
+            class="reveal group/card py-6 md:py-7 md:px-5 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5 text-[11px] font-mono uppercase tracking-[0.08em] text-ink-mute">
+                <span class="truncate">0{idx + 3} · {cardEyebrows[project.id]}</span>
+                <span class="whitespace-nowrap shrink-0">{project.data.date}</span>
               </div>
+
+              {project.data.image && (
+                <button
+                  type="button"
+                  data-open-project={project.id}
+                  aria-label={`Open case study for ${project.data.title}`}
+                  class="relative block w-full mb-4 bg-paper-muted overflow-hidden cursor-pointer aspect-[16/10]"
+                >
+                  <img
+                    src={project.data.image}
+                    alt={project.data.imageAlt || project.data.title}
+                    class="w-full h-full object-contain p-1.5 transition-transform duration-300 ease-out group-hover/card:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute top-2 right-2 px-2.5 py-1 rounded-full bg-paper/90 backdrop-blur-sm border border-ink/25 text-[11px] font-medium text-ink opacity-0 translate-y-1 transition-all duration-200 group-hover/card:opacity-100 group-hover/card:translate-y-0"
+                  >
+                    Case study ↗
+                  </span>
+                </button>
+              )}
+
+              <h3 class="text-lg sm:text-xl font-medium tracking-[-0.02em] text-ink mb-2">
+                {project.data.title}
+              </h3>
+
+              <p class="text-[13px] sm:text-[14px] text-ink-body leading-relaxed mb-4">
+                {project.data.short}
+              </p>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-open-project={project.id}
+                class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline underline-offset-4 decoration-ink/50 hover:decoration-ink cursor-pointer"
+              >
+                <span>Read case study</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              {project.data.links?.github ? (
+                <a
+                  href={project.data.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink"
+                >
+                  GitHub ↗
+                </a>
+              ) : (
+                <span class="font-mono text-[11px] text-ink-mute">
+                  {project.data.tags.slice(0, 2).join(' · ')}
+                </span>
+              )}
             </div>
           </article>
         );
@@ -214,12 +249,9 @@ const filters = [
     aria-modal="true"
     aria-labelledby="drawer-title"
   >
-    <!-- Backdrop -->
     <div id="drawer-backdrop" class="fixed inset-0 bg-ink/45 opacity-0 transition-opacity duration-300 ease-out"></div>
 
-    <!-- Drawer Panel -->
     <div id="drawer-panel" class="fixed inset-y-0 right-0 w-full max-w-2xl bg-paper border-l border-ink flex flex-col translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-      <!-- Sticky Top Controls -->
       <div class="px-6 py-4 border-b border-rule flex items-center justify-between gap-4 bg-paper">
         <div class="flex items-center gap-3">
           <span id="drawer-counter" class="text-xs font-mono text-ink-mute">01 / 05</span>
@@ -253,7 +285,6 @@ const filters = [
         </button>
       </div>
 
-      <!-- Drawer Content -->
       <div id="drawer-scroll" class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
         <div>
           <p id="drawer-eyebrow" class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2"></p>
@@ -261,18 +292,14 @@ const filters = [
           <p id="drawer-context" class="mt-2 text-sm text-ink-body"></p>
         </div>
 
-        <!-- Framed Visual -->
         <div id="drawer-image-wrap" class="border border-ink rounded-[6px] bg-paper-muted overflow-hidden aspect-[16/10] hidden">
           <img id="drawer-image" src="" alt="" class="w-full h-full object-contain p-2" />
         </div>
 
-        <!-- Outcome / Awards Highlight -->
         <div id="drawer-highlights" class="hidden space-y-2"></div>
 
-        <!-- Body Copy -->
         <div id="drawer-body" class="space-y-4 text-[0.97rem] text-ink-body leading-[1.65]"></div>
 
-        <!-- Architecture Breakdown (if defined) -->
         <div id="drawer-arch-wrap" class="hidden border border-ink rounded-[6px] overflow-hidden bg-paper-muted">
           <div class="px-4 py-2.5 border-b border-ink bg-paper text-[11px] uppercase tracking-[0.12em] font-medium text-ink">
             System Architecture
@@ -280,7 +307,6 @@ const filters = [
           <dl id="drawer-arch-list" class="divide-y divide-ink/15 text-sm"></dl>
         </div>
 
-        <!-- Tags & External Links -->
         <div class="pt-5 border-t border-rule flex flex-wrap items-center justify-between gap-4">
           <div id="drawer-tags" class="flex flex-wrap gap-2"></div>
           <div id="drawer-links" class="flex items-center gap-4"></div>
@@ -323,7 +349,6 @@ const filters = [
   const dataEl = document.getElementById('projects-data');
   const projects: ProjectEntry[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
 
-  // Domain filtering
   const filterTabs = document.querySelectorAll<HTMLButtonElement>('.filter-tab');
   const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
 
@@ -342,7 +367,6 @@ const filters = [
     });
   });
 
-  // Case study drawer logic
   const drawer = document.getElementById('case-study-drawer');
   const backdrop = document.getElementById('drawer-backdrop');
   const panel = document.getElementById('drawer-panel');
