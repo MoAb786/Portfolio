@@ -18,8 +18,10 @@ architecture:
 links:
   github: null
   demo: null
+awards:
+  - "Excellence in Scientific Communication Award — Shodh Udaan 2.0 (Nov 2026)"
 image: "/projects/megatron.jpeg"
-imageAlt: "MEGATRON autonomous indoor guide robot physical hardware prototype"
+imageAlt: "MEGATRON autonomous indoor guide robot physical prototype on lab workbench with RViz2"
 ---
 
 MEGATRON is an autonomous indoor guide robot built to assist visitors in museums, exhibitions, and educational institutions. It uses ROS 2 Humble, SLAM Toolbox, and Navigation2 for mapping, localization, path planning, and obstacle avoidance — first validated in Gazebo/RViz2 simulation, then deployed to physical hardware.

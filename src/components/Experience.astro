@@ -13,7 +13,7 @@ const experienceList = [...experienceData]
   })
   .map(entry => entry.data);
 
-const achievementsOrder = ['eyantra-level-2', 'shodh-udaan', 'science-expo', 'elite-fellowship'];
+const achievementsOrder = ['shodh-udaan-2', 'eyantra-level-2', 'shodh-udaan', 'science-expo', 'elite-fellowship'];
 const achievementsList = [...achievementsData]
   .sort((a, b) => {
     const idxA = achievementsOrder.indexOf(a.id);
@@ -30,27 +30,27 @@ const education = {
 };
 ---
 
-<section class="bg-paper-muted py-20 md:py-24 px-5 md:px-8 border-t border-rule" id="experience">
-  <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+<section class="bg-paper-muted pt-12 pb-14 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24 px-5 md:px-8 border-t border-rule" id="experience">
+  <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
     <!-- Experience & Leadership Ledger -->
     <div class="lg:col-span-7">
-      <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-3">
+      <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
         Leadership & Roles
       </p>
-      <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.025em] leading-[1.1] text-ink mb-8">
+      <h2 class="text-2xl sm:text-4xl font-medium tracking-[-0.025em] leading-[1.1] text-ink mb-6 sm:mb-8">
         Experience.
       </h2>
 
       <div class="divide-y divide-rule border-y border-rule">
         {experienceList.map((item) => (
-          <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
-            <div class="sm:col-span-3 text-xs font-medium text-ink-mute pt-1">
+          <div class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6">
+            <div class="sm:col-span-3 text-[11.5px] sm:text-xs font-medium text-ink-mute sm:pt-1">
               {item.date}
             </div>
             <div class="sm:col-span-9">
-              <h3 class="text-lg font-medium text-ink">{item.role}</h3>
-              <p class="text-sm text-ink-body mb-3">{item.org}</p>
-              <ul class="space-y-1.5 text-sm text-ink-body leading-relaxed">
+              <h3 class="text-base sm:text-lg font-medium text-ink">{item.role}</h3>
+              <p class="text-[13px] sm:text-sm text-ink-body mb-2.5 sm:mb-3">{item.org}</p>
+              <ul class="space-y-1.5 text-[13.5px] sm:text-sm text-ink-body leading-relaxed">
                 {item.bullets.map(bullet => (
                   <li class="flex items-start gap-2">
                     <span class="text-ink-mute select-none" aria-hidden="true">—</span>
@@ -65,37 +65,37 @@ const education = {
     </div>
 
     <!-- Honors & Education -->
-    <div class="lg:col-span-5 flex flex-col gap-10">
+    <div class="lg:col-span-5 flex flex-col gap-8 sm:gap-10">
       <div id="achievements">
-        <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-3">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
           Recognition
         </p>
-        <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink mb-6">
+        <h2 class="text-xl sm:text-3xl font-medium tracking-[-0.02em] text-ink mb-5 sm:mb-6">
           Honors & Awards.
         </h2>
 
         <div class="divide-y divide-rule border-y border-rule">
           {achievementsList.map((ach, i) => (
-            <div class="py-4 flex items-baseline gap-4">
-              <span class="text-xs font-mono text-ink-mute shrink-0">0{i + 1}</span>
+            <div class="py-3.5 sm:py-4 flex items-baseline gap-3.5 sm:gap-4">
+              <span class="text-[11px] sm:text-xs font-mono text-ink-mute shrink-0">0{i + 1}</span>
               <div class="flex flex-col gap-1">
-                <span class="text-[0.95rem] font-medium text-ink leading-snug">{ach.title}</span>
-                <span class="text-sm text-ink-body">{ach.detail}</span>
+                <span class="text-[14px] sm:text-[0.95rem] font-medium text-ink leading-snug">{ach.title}</span>
+                <span class="text-[13px] sm:text-sm text-ink-body">{ach.detail}</span>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div id="education" class="p-6 sm:p-7 bg-paper border border-ink rounded-[6px]">
+      <div id="education" class="p-5 sm:p-7 bg-paper border border-ink rounded-[6px]">
         <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2">
           Education
         </p>
-        <h3 class="text-xl font-medium text-ink mb-1">{education.degree}</h3>
-        <p class="text-sm text-ink-body mb-4">
+        <h3 class="text-lg sm:text-xl font-medium text-ink mb-1">{education.degree}</h3>
+        <p class="text-[13px] sm:text-sm text-ink-body mb-4">
           {education.institution} · {education.date}
         </p>
-        <div class="inline-block px-3.5 py-1.5 rounded-full bg-pastel-sage border border-ink text-xs font-medium text-ink">
+        <div class="inline-block px-3.5 py-1.5 rounded-full bg-pastel-sage border border-ink text-[11px] sm:text-xs font-medium text-ink">
           {education.detail}
         </div>
       </div>

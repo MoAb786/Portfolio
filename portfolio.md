@@ -59,8 +59,8 @@ technical development for the chapter's web systems.
   label: "detection accuracy — YOLOv11s lab equipment model"
 - value: "Top 10–30"
   label: "national ranking — e-Yantra Robotics Competition"
-- value: "2"
-  label: "national-level research awards"
+- value: "3"
+  label: "national-level research & expo awards"
 ```
 
 ---
@@ -117,6 +117,8 @@ featured: true
 links:
   github: null   # add if/when repo is public
   demo: null
+awards:
+  - "Excellence in Scientific Communication Award — Shodh Udaan 2.0 (Nov 2026)"
 ```
 **Short:** Autonomous indoor guide robot integrating ROS 2, LiDAR-based SLAM, Nav2 navigation, embedded hardware, and voice-based conversational guidance.
 
@@ -245,6 +247,8 @@ Joined as Website Member (2024–25), promoted to Website Head (2025–26). Buil
 ## Achievements
 
 ```yaml
+- title: "Excellence in Scientific Communication Award — Shodh Udaan 2.0 (2026)"
+  detail: "National UG research conference (Nov 2026); awarded for MEGATRON: An Interactive Guide Robot."
 - title: "Level 2 — e-Yantra Robotics Competition (eYRC 2025–26)"
   detail: "Holo Battalion theme; top 10–30 teams nationally."
 - title: "Outstanding Scientific Presentation Award — Shodh Udaan 2025"

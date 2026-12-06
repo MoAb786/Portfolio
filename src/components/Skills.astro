@@ -57,52 +57,48 @@ const skillCategories = [
 ];
 ---
 
-<section class="bg-paper py-20 md:py-24 px-5 md:px-8 border-t border-rule" id="skills">
-  <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+<section class="bg-paper pt-12 pb-14 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24 px-5 md:px-8 border-t border-rule" id="skills">
+  <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
     <!-- Left Editorial Column + Line-Art Interlude -->
-    <div class="lg:col-span-4 flex flex-col justify-between gap-8">
+    <div class="lg:col-span-4 flex flex-col justify-between gap-6 sm:gap-8">
       <div>
-        <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-3">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
           Capabilities
         </p>
-        <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.025em] leading-[1.1] text-ink">
+        <h2 class="text-2xl sm:text-4xl font-medium tracking-[-0.025em] leading-[1.1] text-ink">
           Tools across the{' '}
           <span class="font-serif italic font-normal">entire stack.</span>
         </h2>
-        <p class="mt-4 text-[0.95rem] text-ink-body leading-relaxed">
+        <p class="mt-3 sm:mt-4 text-[13.5px] sm:text-[0.95rem] text-ink-body leading-relaxed">
           From hardware wiring and ROS 2 navigation nodes to deep vision pipelines and production web APIs.
         </p>
       </div>
 
-      <!-- Quiet Line-Art Schematic Interlude (100x-bot style) -->
-      <div class="hidden lg:block pt-2" aria-hidden="true">
-        <svg viewBox="0 0 280 96" fill="none" class="w-64 text-ink">
-          <rect x="2" y="18" width="66" height="44" rx="4" stroke="currentColor" stroke-width="1.35" />
-          <text x="35" y="44" text-anchor="middle" fill="currentColor" font-size="10" font-family="sans-serif">SENSE</text>
-          <path d="M68 40 H102" stroke="currentColor" stroke-width="1.35" />
-          <path d="M97 35 L103 40 L97 45" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-
-          <rect x="105" y="18" width="68" height="44" rx="4" stroke="currentColor" stroke-width="1.35" fill="#EBE6F4" />
-          <text x="139" y="44" text-anchor="middle" fill="currentColor" font-size="10" font-family="sans-serif">REASON</text>
-          <path d="M173 40 H207" stroke="currentColor" stroke-width="1.35" />
-          <path d="M202 35 L208 40 L202 45" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-
-          <rect x="210" y="18" width="68" height="44" rx="4" stroke="currentColor" stroke-width="1.35" fill="#D7E9D1" />
-          <text x="244" y="44" text-anchor="middle" fill="currentColor" font-size="10" font-family="sans-serif">SHIP</text>
-
-          <path d="M244 62 V82 H35 V66" stroke="currentColor" stroke-width="1.15" stroke-dasharray="3 3" />
-        </svg>
+      <!-- Stepped Stack Motif (100x-bot layered card grammar) -->
+      <div class="hidden lg:flex flex-col items-start pt-2 max-w-[300px]" aria-hidden="true">
+        <div class="w-[78%] px-4 py-2.5 rounded-t-[6px] border border-ink bg-paper flex items-center justify-between text-xs">
+          <span class="font-medium text-ink">Hardware &amp; Sensors</span>
+          <span class="font-mono text-[11px] text-ink-mute">01</span>
+        </div>
+        <div class="-mt-px w-[90%] px-4 py-2.5 rounded-tr-[6px] border border-ink bg-pastel-lavender flex items-center justify-between text-xs">
+          <span class="font-medium text-ink">Vision &amp; Models</span>
+          <span class="font-mono text-[11px] text-ink-body">02</span>
+        </div>
+        <div class="-mt-px w-full px-4 py-3 rounded-b-[6px] rounded-tr-[6px] border border-ink bg-pastel-sage flex items-center justify-between text-sm">
+          <span class="font-medium text-ink">Production Systems</span>
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-ink text-paper text-[10px]">✓</span>
+        </div>
       </div>
     </div>
 
     <!-- Right Specification Index -->
     <div class="lg:col-span-8 divide-y divide-rule border-y border-rule">
       {skillCategories.map((group) => (
-        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-          <h3 class="sm:col-span-4 text-sm font-medium text-ink">
+        <div class="py-4 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+          <h3 class="sm:col-span-4 text-[13px] sm:text-sm font-medium text-ink">
             {group.category}
           </h3>
-          <p class="sm:col-span-8 text-[0.94rem] text-ink-body leading-relaxed">
+          <p class="sm:col-span-8 text-[13.5px] sm:text-[0.94rem] text-ink-body leading-relaxed">
             {group.items.join(' · ')}
           </p>
         </div>

@@ -19,7 +19,6 @@
   --color-charcoal-border: #4a4a44;
   --color-charcoal-rule: #33332f;
   --color-vermilion: #e8453c;
-  --color-brand-blue: #1d4ed8;
 
   --color-strip-violet: #f18bf4;
   --color-strip-sky: #99d1e3;
@@ -35,6 +34,7 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
   }
 
   body {

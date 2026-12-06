@@ -2,32 +2,26 @@
 import { resume_pdf, email } from '../data/meta';
 ---
 
-<section class="bg-paper pt-8 pb-16 md:pt-12 md:pb-24 px-5 md:px-8" id="hero">
+<section class="bg-paper pt-6 pb-10 sm:pt-10 sm:pb-14 md:pt-14 md:pb-16 px-5 md:px-8" id="hero">
   <div class="max-w-[1280px] mx-auto">
-    <!-- Top Editorial Metadata Strip -->
-    <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-10 md:mb-14 border-b border-rule text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium">
-      <span>New Delhi · B.Sc. (Hons.) Electronics · ANDC, University of Delhi</span>
-      <span>Open to Robotics, Applied AI/ML & SWE Internships</span>
-    </div>
-
-    <!-- Editorial Split Opening -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-      <!-- Left Claim & Supporting Prose -->
-      <div class="lg:col-span-8 flex flex-col items-start">
-        <h1 class="text-[2.6rem] sm:text-[3.5rem] lg:text-[4.35rem] font-medium tracking-[-0.03em] leading-[1.03] text-ink">
+    <!-- Editorial Split Opening (Photo first on mobile, right side on lg+) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
+      <!-- Claim & Supporting Prose -->
+      <div class="order-2 lg:order-1 lg:col-span-8 flex flex-col items-start">
+        <h1 class="text-[1.95rem] sm:text-[3.1rem] lg:text-[4.35rem] font-medium tracking-[-0.03em] leading-[1.06] sm:leading-[1.03] text-ink">
           I build systems that{' '}
           <span class="font-serif italic font-normal">see, move, and think.</span>
         </h1>
 
-        <p class="mt-6 text-lg md:text-[1.22rem] text-ink-body leading-[1.55] max-w-2xl">
+        <p class="mt-4 sm:mt-6 text-[0.94rem] sm:text-lg md:text-[1.22rem] text-ink-body leading-[1.55] max-w-2xl">
           Electronics undergraduate building ROS 2 autonomous robots, computer vision pipelines, and Django/FastAPI software that real people actually use.
         </p>
 
         <!-- Dual Action Grammar: Contained Pill + Editorial Underlined Links -->
-        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <div class="mt-6 sm:mt-9 flex flex-wrap items-center gap-x-5 sm:gap-x-7 gap-y-3">
           <a
             href="#projects"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:bg-ink/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-ink text-paper text-[13px] sm:text-sm font-medium hover:bg-ink/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
             <span>Explore selected work</span>
             <span aria-hidden="true">↓</span>
@@ -37,7 +31,7 @@ import { resume_pdf, email } from '../data/meta';
             href={resume_pdf}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink transition-colors"
+            class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink transition-colors"
           >
             <span>Download Resume</span>
             <span aria-hidden="true">↗</span>
@@ -45,7 +39,7 @@ import { resume_pdf, email } from '../data/meta';
 
           <a
             href={`mailto:${email}`}
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink transition-colors"
+            class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink transition-colors"
           >
             <span>{email}</span>
             <span aria-hidden="true">→</span>
@@ -53,18 +47,18 @@ import { resume_pdf, email } from '../data/meta';
         </div>
       </div>
 
-      <!-- Right: Crisp Editorial Portrait Card (Flat 1px border, monochrome-to-color) -->
-      <div class="lg:col-span-4 w-full max-w-[340px] lg:max-w-none mx-auto lg:mx-0">
-        <figure class="bg-pastel-blush border border-ink rounded-[6px] overflow-hidden">
-          <div class="aspect-[4/4.2] overflow-hidden bg-pastel-blush">
+      <!-- Crisp Editorial Portrait Card (Flat 1px border, full color) -->
+      <div class="order-1 lg:order-2 lg:col-span-4 w-full max-w-[235px] sm:max-w-[290px] lg:max-w-none mx-auto lg:mx-0">
+        <figure class="bg-paper border border-ink rounded-[6px] overflow-hidden">
+          <div class="aspect-[4/4.2] overflow-hidden bg-paper-muted">
             <img
               src="/profile.png"
               alt="Mohd Abdullah — Electronics & Robotics Engineer"
-              class="w-full h-full object-cover object-top grayscale contrast-[1.06] hover:grayscale-0 transition-all duration-300"
+              class="w-full h-full object-cover object-top"
               loading="eager"
             />
           </div>
-          <figcaption class="px-4 py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-xs">
+          <figcaption class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-[11px] sm:text-xs">
             <span class="font-medium text-ink">Mohd Abdullah</span>
             <span class="text-ink-mute">DU Batch 2024–2028</span>
           </figcaption>
