@@ -6,11 +6,17 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     tags: z.array(z.string()),
+    domains: z.array(z.string()).optional(),
     date: z.string(),
     context: z.string(),
     featured: z.boolean(),
     short: z.string(),
+    architecture: z.array(z.object({
+      label: z.string(),
+      value: z.string(),
+    })).optional(),
     result: z.string().optional(),
+    resultNote: z.string().optional(),
     achievement: z.string().optional(),
     links: z.object({
       github: z.string().nullable().optional(),

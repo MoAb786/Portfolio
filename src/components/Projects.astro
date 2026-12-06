@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
-// Sort order: megatron, lab-management-system, skin-cancer-classification, eyantra-holo-battalion, flowops
 const order = ['megatron', 'lab-management-system', 'skin-cancer-classification', 'eyantra-holo-battalion', 'flowops'];
 const sortedProjects = [...allProjects].sort((a, b) => {
   const indexA = order.indexOf(a.id);
@@ -10,195 +9,490 @@ const sortedProjects = [...allProjects].sort((a, b) => {
   return (indexA === -1 ? 99 : indexA) - (indexB === -1 ? 99 : indexB);
 });
 
-const flagshipProject = sortedProjects.find(p => p.id === 'megatron');
-const otherProjects = sortedProjects.filter(p => p.id !== 'megatron');
+const cardStyles: Record<string, { span: string; bg: string; eyebrow: string }> = {
+  'megatron': {
+    span: 'md:col-span-7',
+    bg: 'bg-pastel-sage',
+    eyebrow: 'Robotics · ELITE Fellowship 2026',
+  },
+  'lab-management-system': {
+    span: 'md:col-span-5',
+    bg: 'bg-pastel-lavender',
+    eyebrow: 'Vision + Web · 2× Award Winner',
+  },
+  'skin-cancer-classification': {
+    span: 'md:col-span-4',
+    bg: 'bg-pastel-blue',
+    eyebrow: 'Medical AI · 91.19% Accuracy',
+  },
+  'eyantra-holo-battalion': {
+    span: 'md:col-span-4',
+    bg: 'bg-pastel-tan',
+    eyebrow: 'Multi-Robot · IIT Bombay',
+  },
+  'flowops': {
+    span: 'md:col-span-4',
+    bg: 'bg-pastel-blush',
+    eyebrow: 'AI Automation · Hackathon',
+  },
+};
+
+const serializedProjects = sortedProjects.map((p, idx) => ({
+  index: idx + 1,
+  total: sortedProjects.length,
+  id: p.id,
+  title: p.data.title,
+  date: p.data.date,
+  context: p.data.context,
+  short: p.data.short,
+  body: p.body || '',
+  tags: p.data.tags,
+  domains: p.data.domains || [],
+  architecture: p.data.architecture || [],
+  result: p.data.result || null,
+  resultNote: p.data.resultNote || null,
+  achievement: p.data.achievement || null,
+  awards: p.data.awards || [],
+  links: p.data.links || {},
+  image: p.data.image || null,
+  imageAlt: p.data.imageAlt || p.data.title,
+  eyebrow: cardStyles[p.id]?.eyebrow || p.data.context,
+  bgClass: cardStyles[p.id]?.bg || 'bg-paper-muted',
+}));
+
+const filters = [
+  { id: 'all', label: 'All Projects', count: sortedProjects.length },
+  { id: 'robotics', label: 'Robotics', count: sortedProjects.filter(p => p.data.domains?.includes('robotics')).length },
+  { id: 'vision-ai', label: 'Computer Vision & AI', count: sortedProjects.filter(p => p.data.domains?.includes('vision-ai')).length },
+  { id: 'fullstack', label: 'Full-Stack', count: sortedProjects.filter(p => p.data.domains?.includes('fullstack')).length },
+];
 ---
 
-<section class="bg-canvas-soft py-20 px-4 md:px-6 lg:px-8 border-b border-hairline" id="projects">
-  <div class="max-w-[1400px] mx-auto">
-    <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-mute mb-2">Selected Works</p>
-        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-ink">Featured Engineering.</h2>
-      </div>
-      <p class="text-sm text-body font-mono max-w-md">
-        Physical autonomous systems, applied computer vision models, and full-stack software.
+<section class="bg-paper pb-20 md:pb-28 px-5 md:px-8" id="projects">
+  <div class="max-w-[1280px] mx-auto">
+    <!-- Editorial Header -->
+    <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+      <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-3">
+        Selected Engineering
       </p>
+      <h2 class="text-[2.1rem] sm:text-[2.75rem] md:text-[3.25rem] font-medium tracking-[-0.03em] leading-[1.08] text-ink">
+        Built across hardware, vision, and{' '}
+        <span class="font-serif italic font-normal">real-world software.</span>
+      </h2>
+      <p class="mt-4 text-sm sm:text-base text-ink-body">
+        Click any project to open the full architecture notes and outcomes.
+      </p>
+
+      <!-- Interactive Domain Filter Tabs -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Filter projects by domain">
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-filter={f.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class="filter-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-ink transition-colors cursor-pointer bg-paper text-ink hover:bg-paper-muted aria-selected:bg-ink aria-selected:text-paper aria-selected:hover:bg-ink/90"
+          >
+            {f.label} <span class="opacity-65 ml-0.5">({f.count})</span>
+          </button>
+        ))}
+      </div>
     </div>
 
-    <!-- Flagship Project: MEGATRON -->
-    {flagshipProject && (
-      <div class="mb-10 bg-canvas border border-hairline rounded-xl overflow-hidden shadow-level-2 hover:border-hairline-strong transition-all">
-        <div class="p-6 md:p-8 lg:p-10">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-6 border-b border-hairline">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded bg-primary text-on-primary font-mono text-xs font-semibold uppercase tracking-wider">
-                Flagship Robotics
-              </span>
-              <span class="text-xs font-mono text-mute">{flagshipProject.data.date}</span>
-            </div>
-            <span class="text-xs font-mono text-body bg-canvas-soft px-3 py-1 rounded border border-hairline">
-              {flagshipProject.data.context}
-            </span>
-          </div>
+    <!-- Asymmetric Pastel Bento Grid (100x-bot pattern) -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+      {sortedProjects.map((project, idx) => {
+        const style = cardStyles[project.id] || {
+          span: 'md:col-span-6',
+          bg: 'bg-paper-muted',
+          eyebrow: project.data.context,
+        };
+        const domainsAttr = (project.data.domains || []).join(' ');
+        const isLead = project.id === 'megatron';
 
-          <!-- Title -->
-          <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-6">
-            {flagshipProject.data.title}
-          </h3>
+        return (
+          <article
+            data-project-card
+            data-project-id={project.id}
+            data-domains={domainsAttr}
+            class={`${style.span} ${style.bg} border border-ink rounded-[6px] p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5`}
+          >
+            <div>
+              <!-- Top Category Label & Date -->
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="text-[11px] uppercase tracking-[0.12em] font-medium text-ink-body">
+                  {style.eyebrow}
+                </span>
+                <span class="text-xs text-ink-mute shrink-0">{project.data.date}</span>
+              </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Left: Flagship Image -->
-            <div class="lg:col-span-6 flex flex-col gap-4">
-              {flagshipProject.data.image && (
-                <div class="rounded-lg overflow-hidden border border-hairline bg-canvas-soft-2 aspect-[16/10] sm:aspect-[4/3] flex items-center justify-center group/img">
-                  <img 
-                    src={flagshipProject.data.image} 
-                    alt={flagshipProject.data.imageAlt || flagshipProject.data.title}
-                    class="w-full h-full object-contain p-2 transition-transform duration-300 group-hover/img:scale-[1.02]"
+              <!-- Framed Visual -->
+              {project.data.image && (
+                <button
+                  type="button"
+                  data-open-project={project.id}
+                  aria-label={`Open case study for ${project.data.title}`}
+                  class={`block w-full mb-5 rounded-[4px] border border-ink bg-paper overflow-hidden cursor-pointer group ${
+                    isLead ? 'aspect-[16/9]' : 'aspect-[16/10]'
+                  }`}
+                >
+                  <img
+                    src={project.data.image}
+                    alt={project.data.imageAlt || project.data.title}
+                    class="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
                     loading="lazy"
                   />
-                </div>
+                </button>
               )}
-            </div>
 
-            <!-- Right: System Architecture Box + Description + Tags -->
-            <div class="lg:col-span-6 flex flex-col gap-5">
-              <!-- Technical Architecture Highlights Box -->
-              <div class="bg-canvas-soft border border-hairline rounded-lg p-5 flex flex-col gap-4 text-xs font-mono">
-                <div class="flex items-center justify-between border-b border-hairline pb-2">
-                  <span class="text-mute font-semibold uppercase tracking-wider">System Architecture</span>
-                  <span class="text-primary font-semibold">Physical + Simulation</span>
-                </div>
-                <ul class="space-y-2.5 text-body">
-                  <li class="flex items-start gap-2">
-                    <span class="text-ink font-bold select-none">›</span>
-                    <span><strong>Stack:</strong> ROS 2 Humble · SLAM Toolbox · Nav2</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-ink font-bold select-none">›</span>
-                    <span><strong>Compute & Hardware:</strong> Raspberry Pi 4 · Pico 2W · YDLIDAR X2 · Pi Camera · MPU6050 IMU</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-ink font-bold select-none">›</span>
-                    <span><strong>Drive & Control:</strong> Mecanum-wheel chassis · L298N · PWM / UART</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-ink font-bold select-none">›</span>
-                    <span><strong>Interaction:</strong> Speech Recognition → RAG conversational AI → TTS bridged via MQTT</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Description -->
-              <p class="text-base text-body leading-relaxed">
-                {flagshipProject.body}
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-2 pt-1">
-                {flagshipProject.data.tags.map(tag => (
-                  <span class="font-mono text-xs text-ink bg-canvas-soft-2 px-2.5 py-1 rounded border border-hairline">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    )}
-
-    <!-- Secondary Projects Grid (2x2) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {otherProjects.map((project) => {
-        return (
-          <article class="bg-canvas border border-hairline rounded-lg p-6 md:p-8 flex flex-col justify-between shadow-level-1 hover:shadow-level-2 hover:border-hairline-strong transition-all">
-            <div>
-              <!-- Top bar: Date & Context -->
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs font-mono">
-                <span class="text-mute">{project.data.date}</span>
-                <span class="text-body text-right">{project.data.context}</span>
-              </div>
-
-              <!-- Title -->
-              <h3 class="text-xl font-semibold tracking-tight text-ink mb-4">
+              <!-- Title & Summary -->
+              <h3 class={`${isLead ? 'text-2xl sm:text-[1.75rem]' : 'text-xl sm:text-[1.35rem]'} font-medium tracking-[-0.02em] leading-snug text-ink mb-2.5`}>
                 {project.data.title}
               </h3>
 
-              <!-- Optional Project Preview Image -->
-              {project.data.image && (
-                <div class="rounded-lg overflow-hidden border border-hairline mb-5 bg-canvas-soft-2 aspect-[16/10] flex items-center justify-center group/img">
-                  <img 
-                    src={project.data.image} 
-                    alt={project.data.imageAlt || project.data.title}
-                    class="w-full h-full object-contain p-2 transition-transform duration-300 group-hover/img:scale-[1.02]"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-
-              <!-- Key Metrics / Prominent Quantified Results -->
-              {project.data.result && (
-                <div class="mb-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-canvas-soft border border-hairline text-ink">
-                  <span class="w-2 h-2 rounded-full bg-link animate-pulse"></span>
-                  <span class="font-mono text-xs font-semibold text-ink">{project.data.result}</span>
-                  <span class="text-xs text-mute font-mono">(Ensemble Softmax)</span>
-                </div>
-              )}
-
-              {project.data.achievement && (
-                <div class="mb-4 flex items-start gap-2 px-3 py-2 rounded-md bg-canvas-soft border border-hairline text-ink">
-                  <span class="font-mono text-xs font-semibold text-ink">{project.data.achievement}</span>
-                </div>
-              )}
-
-              {project.data.awards && project.data.awards.length > 0 && (
-                <div class="mb-4 space-y-1">
-                  {project.data.awards.map(award => (
-                    <div class="text-xs font-mono font-medium text-ink bg-canvas-soft px-2.5 py-1 rounded border border-hairline">
-                      ★ {award}
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <!-- Description -->
-              <p class="text-sm text-body leading-relaxed mb-6">
-                {project.body}
+              <p class="text-sm sm:text-[0.94rem] text-ink-body leading-relaxed mb-5">
+                {project.data.short}
               </p>
             </div>
 
-            <!-- Footer: Tags & Action Link -->
-            <div class="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex flex-wrap gap-1.5">
-                {project.data.tags.map(tag => (
-                  <span class="font-mono text-xs text-body bg-canvas-soft px-2 py-0.5 rounded border border-hairline">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+            <!-- Card Footer Actions (Underline + Arrow grammar) -->
+            <div class="pt-4 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                data-open-project={project.id}
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-4 decoration-ink/50 hover:decoration-ink transition-colors cursor-pointer"
+              >
+                <span>Read case study</span>
+                <span aria-hidden="true">→</span>
+              </button>
 
-              {project.data.links?.github && (
-                <a 
-                  href={project.data.links.github} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-link hover:underline shrink-0"
-                >
-                  <span>Repository</span>
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              )}
+              <div class="flex items-center gap-3 text-xs text-ink-body">
+                {project.data.links?.github ? (
+                  <a
+                    href={project.data.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink"
+                  >
+                    GitHub ↗
+                  </a>
+                ) : (
+                  <span>{project.data.tags.slice(0, 2).join(' · ')}</span>
+                )}
+              </div>
             </div>
           </article>
         );
       })}
     </div>
   </div>
+
+  <!-- Slide-Over Case Study Detail Drawer -->
+  <div
+    id="case-study-drawer"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+  >
+    <!-- Backdrop -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-ink/45 transition-opacity"></div>
+
+    <!-- Drawer Panel -->
+    <div class="fixed inset-y-0 right-0 w-full max-w-2xl bg-paper border-l border-ink flex flex-col">
+      <!-- Sticky Top Controls -->
+      <div class="px-6 py-4 border-b border-rule flex items-center justify-between gap-4 bg-paper">
+        <div class="flex items-center gap-3">
+          <span id="drawer-counter" class="text-xs font-mono text-ink-mute">01 / 05</span>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="drawer-prev"
+              type="button"
+              class="px-2.5 py-1 rounded-full border border-ink/25 text-xs font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+              aria-label="Previous project"
+            >
+              ← Prev
+            </button>
+            <button
+              id="drawer-next"
+              type="button"
+              class="px-2.5 py-1 rounded-full border border-ink/25 text-xs font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+              aria-label="Next project"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="drawer-close"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink text-paper text-xs font-medium hover:bg-ink/85 transition-colors cursor-pointer"
+        >
+          <span>Close</span>
+          <span class="opacity-70 text-[11px]">Esc</span>
+        </button>
+      </div>
+
+      <!-- Drawer Content -->
+      <div id="drawer-scroll" class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
+        <div>
+          <p id="drawer-eyebrow" class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2"></p>
+          <h3 id="drawer-title" class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink leading-tight"></h3>
+          <p id="drawer-context" class="mt-2 text-sm text-ink-body"></p>
+        </div>
+
+        <!-- Framed Visual -->
+        <div id="drawer-image-wrap" class="border border-ink rounded-[6px] bg-paper-muted overflow-hidden aspect-[16/10] hidden">
+          <img id="drawer-image" src="" alt="" class="w-full h-full object-contain p-2" />
+        </div>
+
+        <!-- Outcome / Awards Highlight -->
+        <div id="drawer-highlights" class="hidden space-y-2"></div>
+
+        <!-- Body Copy -->
+        <div id="drawer-body" class="space-y-4 text-[0.97rem] text-ink-body leading-[1.65]"></div>
+
+        <!-- Architecture Breakdown (if defined) -->
+        <div id="drawer-arch-wrap" class="hidden border border-ink rounded-[6px] overflow-hidden bg-paper-muted">
+          <div class="px-4 py-2.5 border-b border-ink bg-paper text-[11px] uppercase tracking-[0.12em] font-medium text-ink">
+            System Architecture
+          </div>
+          <dl id="drawer-arch-list" class="divide-y divide-ink/15 text-sm"></dl>
+        </div>
+
+        <!-- Tags & External Links -->
+        <div class="pt-5 border-t border-rule flex flex-wrap items-center justify-between gap-4">
+          <div id="drawer-tags" class="flex flex-wrap gap-2"></div>
+          <div id="drawer-links" class="flex items-center gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<script id="projects-data" type="application/json" set:html={JSON.stringify(serializedProjects)} />
+
+<script>
+  interface ArchItem {
+    label: string;
+    value: string;
+  }
+
+  interface ProjectEntry {
+    index: number;
+    total: number;
+    id: string;
+    title: string;
+    date: string;
+    context: string;
+    short: string;
+    body: string;
+    tags: string[];
+    domains: string[];
+    architecture: ArchItem[];
+    result: string | null;
+    resultNote: string | null;
+    achievement: string | null;
+    awards: string[];
+    links: { github?: string | null; demo?: string | null };
+    image: string | null;
+    imageAlt: string;
+    eyebrow: string;
+  }
+
+  const dataEl = document.getElementById('projects-data');
+  const projects: ProjectEntry[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+
+  // Domain filtering
+  const filterTabs = document.querySelectorAll<HTMLButtonElement>('.filter-tab');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-filter') || 'all';
+      filterTabs.forEach(t => {
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+
+      cards.forEach(card => {
+        const domains = (card.getAttribute('data-domains') || '').split(' ');
+        const show = target === 'all' || domains.includes(target);
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  // Case study drawer logic
+  const drawer = document.getElementById('case-study-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  const closeBtn = document.getElementById('drawer-close');
+  const prevBtn = document.getElementById('drawer-prev');
+  const nextBtn = document.getElementById('drawer-next');
+  const scrollArea = document.getElementById('drawer-scroll');
+
+  const counterEl = document.getElementById('drawer-counter');
+  const eyebrowEl = document.getElementById('drawer-eyebrow');
+  const titleEl = document.getElementById('drawer-title');
+  const contextEl = document.getElementById('drawer-context');
+  const imgWrapEl = document.getElementById('drawer-image-wrap');
+  const imgEl = document.getElementById('drawer-image') as HTMLImageElement | null;
+  const highlightsEl = document.getElementById('drawer-highlights');
+  const bodyEl = document.getElementById('drawer-body');
+  const archWrapEl = document.getElementById('drawer-arch-wrap');
+  const archListEl = document.getElementById('drawer-arch-list');
+  const tagsEl = document.getElementById('drawer-tags');
+  const linksEl = document.getElementById('drawer-links');
+
+  let activeIdx = 0;
+
+  function renderProject(idx: number) {
+    const item = projects[idx];
+    if (!item) return;
+    activeIdx = idx;
+
+    if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
+    if (eyebrowEl) eyebrowEl.textContent = `${item.eyebrow} · ${item.date}`;
+    if (titleEl) titleEl.textContent = item.title;
+    if (contextEl) contextEl.textContent = item.context;
+
+    if (imgWrapEl && imgEl) {
+      if (item.image) {
+        imgEl.src = item.image;
+        imgEl.alt = item.imageAlt;
+        imgWrapEl.classList.remove('hidden');
+      } else {
+        imgWrapEl.classList.add('hidden');
+      }
+    }
+
+    if (highlightsEl) {
+      highlightsEl.innerHTML = '';
+      const notes: string[] = [];
+      if (item.result) {
+        notes.push(item.resultNote ? `${item.result} (${item.resultNote})` : item.result);
+      }
+      if (item.achievement) notes.push(item.achievement);
+      if (item.awards?.length) notes.push(...item.awards);
+
+      if (notes.length > 0) {
+        notes.forEach(note => {
+          const div = document.createElement('div');
+          div.className = 'px-4 py-2.5 rounded-[4px] border border-ink bg-pastel-sage/55 text-sm font-medium text-ink';
+          div.textContent = note;
+          highlightsEl.appendChild(div);
+        });
+        highlightsEl.classList.remove('hidden');
+      } else {
+        highlightsEl.classList.add('hidden');
+      }
+    }
+
+    if (bodyEl) {
+      bodyEl.innerHTML = '';
+      item.body
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean)
+        .forEach(para => {
+          const p = document.createElement('p');
+          p.textContent = para;
+          bodyEl.appendChild(p);
+        });
+    }
+
+    if (archWrapEl && archListEl) {
+      archListEl.innerHTML = '';
+      if (item.architecture && item.architecture.length > 0) {
+        item.architecture.forEach(row => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'px-4 py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4';
+          const dt = document.createElement('dt');
+          dt.className = 'text-xs uppercase tracking-[0.08em] text-ink-mute font-medium shrink-0 sm:w-40';
+          dt.textContent = row.label;
+          const dd = document.createElement('dd');
+          dd.className = 'text-sm text-ink';
+          dd.textContent = row.value;
+          rowDiv.appendChild(dt);
+          rowDiv.appendChild(dd);
+          archListEl.appendChild(rowDiv);
+        });
+        archWrapEl.classList.remove('hidden');
+      } else {
+        archWrapEl.classList.add('hidden');
+      }
+    }
+
+    if (tagsEl) {
+      tagsEl.innerHTML = '';
+      item.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'px-3 py-1 rounded-full border border-ink/25 bg-paper-muted text-xs text-ink';
+        span.textContent = tag;
+        tagsEl.appendChild(span);
+      });
+    }
+
+    if (linksEl) {
+      linksEl.innerHTML = '';
+      if (item.links?.github) {
+        const a = document.createElement('a');
+        a.href = item.links.github;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'text-sm font-medium text-ink underline underline-offset-4 hover:opacity-75';
+        a.textContent = 'View on GitHub ↗';
+        linksEl.appendChild(a);
+      }
+      if (item.links?.demo) {
+        const a = document.createElement('a');
+        a.href = item.links.demo;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'text-sm font-medium text-ink underline underline-offset-4 hover:opacity-75';
+        a.textContent = 'Live Demo ↗';
+        linksEl.appendChild(a);
+      }
+    }
+
+    if (scrollArea) scrollArea.scrollTop = 0;
+  }
+
+  function openDrawer(projectId: string) {
+    const idx = projects.findIndex(p => p.id === projectId);
+    if (idx === -1 || !drawer) return;
+    renderProject(idx);
+    drawer.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-open-project]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-open-project');
+      if (id) openDrawer(id);
+    });
+  });
+
+  backdrop?.addEventListener('click', closeDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  prevBtn?.addEventListener('click', () => {
+    renderProject((activeIdx - 1 + projects.length) % projects.length);
+  });
+  nextBtn?.addEventListener('click', () => {
+    renderProject((activeIdx + 1) % projects.length);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!drawer || drawer.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'ArrowLeft') renderProject((activeIdx - 1 + projects.length) % projects.length);
+    if (e.key === 'ArrowRight') renderProject((activeIdx + 1) % projects.length);
+  });
+</script>

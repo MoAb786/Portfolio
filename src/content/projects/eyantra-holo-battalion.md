@@ -1,6 +1,7 @@
 ---
 title: "e-Yantra Robotics Competition — Holo Battalion"
 tags: ["ROS 2", "Python", "PID Control", "Multi-Robot Systems"]
+domains: ["robotics"]
 date: "Sep 2025 – Feb 2026"
 context: "e-Yantra Robotics Competition (eYRC 2025–26), IIT Bombay"
 featured: true

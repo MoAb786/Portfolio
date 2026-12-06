@@ -1,6 +1,7 @@
 ---
 title: "Lab Management System"
 tags: ["Django", "PostgreSQL", "YOLOv11s", "Computer Vision"]
+domains: ["vision-ai", "fullstack"]
 date: "Jun 2025 – Jul 2025"
 context: "ELITE Summer Fellowship, Device Modeling & Simulation Lab, ANDC"
 featured: true

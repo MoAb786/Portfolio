@@ -57,36 +57,54 @@ const skillCategories = [
 ];
 ---
 
-<section class="bg-canvas py-20 px-4 md:px-6 lg:px-8 border-b border-hairline" id="skills">
-  <div class="max-w-[1400px] mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<section class="bg-paper py-20 md:py-24 px-5 md:px-8 border-t border-rule" id="skills">
+  <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <!-- Left Editorial Column + Line-Art Interlude -->
+    <div class="lg:col-span-4 flex flex-col justify-between gap-8">
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-mute mb-2">Capabilities</p>
-        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-ink">Technical Stack.</h2>
+        <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-3">
+          Capabilities
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.025em] leading-[1.1] text-ink">
+          Tools across the{' '}
+          <span class="font-serif italic font-normal">entire stack.</span>
+        </h2>
+        <p class="mt-4 text-[0.95rem] text-ink-body leading-relaxed">
+          From hardware wiring and ROS 2 navigation nodes to deep vision pipelines and production web APIs.
+        </p>
       </div>
-      <p class="text-sm text-body font-mono max-w-md">
-        Spanning hardware interfaces, deep neural network training, and production web deployment.
-      </p>
+
+      <!-- Quiet Line-Art Schematic Interlude (100x-bot style) -->
+      <div class="hidden lg:block pt-2" aria-hidden="true">
+        <svg viewBox="0 0 280 96" fill="none" class="w-64 text-ink">
+          <rect x="2" y="18" width="66" height="44" rx="4" stroke="currentColor" stroke-width="1.35" />
+          <text x="35" y="44" text-anchor="middle" fill="currentColor" font-size="10" font-family="sans-serif">SENSE</text>
+          <path d="M68 40 H102" stroke="currentColor" stroke-width="1.35" />
+          <path d="M97 35 L103 40 L97 45" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="105" y="18" width="68" height="44" rx="4" stroke="currentColor" stroke-width="1.35" fill="#EBE6F4" />
+          <text x="139" y="44" text-anchor="middle" fill="currentColor" font-size="10" font-family="sans-serif">REASON</text>
+          <path d="M173 40 H207" stroke="currentColor" stroke-width="1.35" />
+          <path d="M202 35 L208 40 L202 45" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="210" y="18" width="68" height="44" rx="4" stroke="currentColor" stroke-width="1.35" fill="#D7E9D1" />
+          <text x="244" y="44" text-anchor="middle" fill="currentColor" font-size="10" font-family="sans-serif">SHIP</text>
+
+          <path d="M244 62 V82 H35 V66" stroke="currentColor" stroke-width="1.15" stroke-dasharray="3 3" />
+        </svg>
+      </div>
     </div>
 
-    <!-- Dense Table / Specification Layout (not generic card pills) -->
-    <div class="border border-hairline rounded-lg overflow-hidden divide-y divide-hairline bg-canvas shadow-level-1">
-      {skillCategories.map((group, idx) => (
-        <div class="flex flex-col md:flex-row items-start md:items-baseline p-5 md:p-6 hover:bg-canvas-soft transition-colors gap-3 md:gap-8">
-          <div class="w-full md:w-56 shrink-0 flex items-center justify-between md:block">
-           <span class="font-medium text-ink text-sm md:text-base">{group.category}</span>
-          </div>
-
-          <div class="flex-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-body">
-            {group.items.map((item, itemIdx) => (
-              <span class="inline-flex items-center">
-                <span class="text-ink font-mono text-xs md:text-sm">{item}</span>
-                {itemIdx < group.items.length - 1 && (
-                  <span class="text-hairline-strong ml-3 select-none" aria-hidden="true">/</span>
-                )}
-              </span>
-            ))}
-          </div>
+    <!-- Right Specification Index -->
+    <div class="lg:col-span-8 divide-y divide-rule border-y border-rule">
+      {skillCategories.map((group) => (
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <h3 class="sm:col-span-4 text-sm font-medium text-ink">
+            {group.category}
+          </h3>
+          <p class="sm:col-span-8 text-[0.94rem] text-ink-body leading-relaxed">
+            {group.items.join(' · ')}
+          </p>
         </div>
       ))}
     </div>

@@ -1,10 +1,20 @@
 ---
 title: "MEGATRON: Interactive Guider Bot"
 tags: ["ROS 2", "Nav2", "SLAM", "Python", "Raspberry Pi", "Gazebo"]
+domains: ["robotics", "vision-ai"]
 date: "Jun 2026 – Aug 2026"
 context: "ELITE Summer Research Fellowship, ANDC"
 featured: true
 short: "Autonomous indoor guide robot integrating ROS 2, LiDAR-based SLAM, Nav2 navigation, embedded hardware, and voice-based conversational guidance."
+architecture:
+  - label: "Autonomy Stack"
+    value: "ROS 2 Humble · SLAM Toolbox · Navigation2 (Nav2)"
+  - label: "Compute & Sensing"
+    value: "Raspberry Pi 4 · Pico 2W · YDLIDAR X2 · Pi Camera · MPU6050 IMU"
+  - label: "Actuation & Drive"
+    value: "Mecanum-wheel chassis · L298N driver · PWM & UART control"
+  - label: "Voice & RAG Loop"
+    value: "Speech Recognition → RAG conversational response → TTS via MQTT"
 links:
   github: null
   demo: null

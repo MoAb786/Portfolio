@@ -1,34 +1,60 @@
 ---
-const stats = [
-  { value: "91.19%", label: "test accuracy — skin cancer classification ensemble" },
-  { value: "82–87%", label: "detection accuracy — YOLOv11s lab equipment model" },
-  { value: "Top 10–30", label: "national ranking — e-Yantra Robotics Competition" },
-  { value: "2", label: "national-level research awards" }
+const outcomes = [
+  { metric: "91.19%", label: "Test accuracy — U-Net + EfficientNetB0 + ViT-B16 skin lesion ensemble" },
+  { metric: "82–87%", label: "Detection accuracy — custom YOLOv11s lab equipment model" },
+  { metric: "Top 10–30", label: "National ranking — IIT Bombay e-Yantra Robotics Competition" },
+  { metric: "2 Awards", label: "Shodh Udaan 2025 & 2nd Place at Science Expo 2026" }
 ];
 ---
 
-<section class="bg-canvas-soft py-20 px-4 md:px-6 lg:px-8 border-b border-hairline" id="about">
-  <div class="max-w-[1400px] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-    <div class="lg:w-1/2 flex flex-col gap-6">
-      <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-ink">About.</h2>
-      <div class="text-body flex flex-col gap-4 text-base leading-relaxed">
-        <p>
-          I'm an Electronics undergraduate at Acharya Narendra Dev College, University of Delhi, working across robotics, computer vision, and full-stack development. My work spans building an autonomous indoor guide robot on ROS 2, training deep learning models for medical image classification, and shipping Django/FastAPI backends that real people use.
-        </p>
-        <p>
-          I like projects that force me to move between layers — from CAD and wiring to model training to the web dashboard someone actually clicks on. Currently serving as Website Head for the SPIE Student Chapter at ANDC, where I lead technical development for the chapter's web systems.
-        </p>
+<section class="bg-paper pb-20 md:pb-28 px-5 md:px-8" id="about">
+  <div class="max-w-[1280px] mx-auto">
+    <!-- 100x-bot Testimonial/Editorial Spread Panel -->
+    <div class="bg-pastel-blush border border-ink rounded-[6px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left: Editorial Pull Statement + Narrative -->
+      <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-ink-body font-medium mb-5">
+            About & Practice
+          </p>
+          <blockquote class="font-serif text-[1.8rem] sm:text-[2.15rem] md:text-[2.45rem] leading-[1.15] tracking-[-0.01em] text-ink">
+            “I like projects that force me to move between layers — from CAD and wiring to model training to the web dashboard someone actually clicks on.”
+          </blockquote>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-[0.95rem] md:text-base text-ink-body leading-relaxed max-w-2xl">
+            I'm an Electronics undergraduate at Acharya Narendra Dev College, University of Delhi, building across autonomous robotics, applied computer vision, and full-stack software. Alongside research fellowships, I serve as Website Head for the SPIE Student Chapter at ANDC, leading technical development for the chapter's web systems.
+          </p>
+
+          <a
+            href="#experience"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-4 decoration-ink/50 hover:decoration-ink transition-colors"
+          >
+            <span>Read experience & recognition</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-    </div>
-    
-    <div class="lg:w-1/2 w-full flex flex-col justify-center">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {stats.map(stat => (
-          <div class="bg-canvas p-6 rounded-lg border border-hairline shadow-level-1">
-            <div class="text-3xl font-semibold tracking-tight text-ink mb-2">{stat.value}</div>
-            <div class="text-sm text-body leading-snug">{stat.label}</div>
-          </div>
-        ))}
+
+      <!-- Right: Measured Outcomes Ledger -->
+      <div class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-ink bg-paper/55 p-7 sm:p-10 flex flex-col justify-between">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-4">
+          Measured Outcomes
+        </p>
+
+        <dl class="divide-y divide-ink/15">
+          {outcomes.map(item => (
+            <div class="py-4 first:pt-1 last:pb-0 flex items-baseline justify-between gap-4">
+              <dt class="text-xl sm:text-2xl font-medium tracking-tight text-ink shrink-0 w-28 sm:w-32">
+                {item.metric}
+              </dt>
+              <dd class="text-sm text-ink-body leading-snug">
+                {item.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   </div>

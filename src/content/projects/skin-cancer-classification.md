@@ -1,10 +1,12 @@
 ---
 title: "Skin Cancer Classification & Detection"
 tags: ["Python", "TensorFlow/Keras", "U-Net", "EfficientNetB0", "ViT-B16"]
+domains: ["vision-ai"]
 date: "2026"
 context: "SPIE Interdisciplinary Project"
 featured: true
 result: "91.19% test accuracy"
+resultNote: "Ensemble Softmax"
 short: "Ensemble deep-learning pipeline for skin lesion classification — U-Net segmentation + EfficientNetB0 + ViT-B16."
 image: "/projects/skin-cancer-classification.png"
 imageAlt: "Skin Cancer Classification and Segmentation results: CNN + ViT Ensemble and U-Net ROI"

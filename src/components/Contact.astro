@@ -1,60 +1,75 @@
 ---
-import { email, linkedin, resume_pdf } from '../data/meta';
+import { email, linkedin, github, resume_pdf } from '../data/meta';
 ---
 
-<section class="bg-canvas-soft py-20 px-4 md:px-6 lg:px-8 border-b border-hairline" id="contact">
-  <div class="max-w-[1400px] mx-auto">
-    <div class="max-w-3xl">
-      <p class="font-mono text-xs uppercase tracking-widest text-mute mb-2">Get in Touch</p>
-      <h2 class="text-3xl md:text-5xl font-semibold tracking-tighter text-ink mb-6">
-        Let's build something together.
-      </h2>
-      <p class="text-base md:text-lg text-body mb-8 leading-relaxed">
-        Open to internships and opportunities in Robotics, Embedded Systems, Software Engineering, and Applied AI/ML.
-      </p>
+<!-- 100x-bot Dark Conversion Band (paired seamlessly with Footer) -->
+<section class="relative bg-charcoal text-paper pt-16 sm:pt-20 pb-12 px-5 md:px-8" id="contact">
+  <!-- Signature 4-Color Bookmark Seam -->
+  <div class="max-w-[1280px] mx-auto relative">
+    <div class="absolute -top-16 sm:-top-20 left-12 sm:left-24 flex h-2.5 w-52 sm:w-72" aria-hidden="true">
+      <span class="flex-1 bg-strip-violet"></span>
+      <span class="flex-1 bg-strip-sky"></span>
+      <span class="flex-1 bg-strip-yellow"></span>
+      <span class="flex-1 bg-strip-coral"></span>
+    </div>
 
-      <!-- Direct Contact Details -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-        <a 
-          href={`mailto:${email}`}
-          class="flex flex-col p-5 bg-canvas border border-hairline rounded-lg shadow-level-1 hover:border-hairline-strong transition-colors group"
-        >
-          <span class="text-xs font-mono text-mute uppercase tracking-wider mb-1">Email</span>
-          <span class="text-base font-medium text-ink group-hover:text-link transition-colors">{email}</span>
-        </a>
-
-        <a 
-          href={linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex flex-col p-5 bg-canvas border border-hairline rounded-lg shadow-level-1 hover:border-hairline-strong transition-colors group"
-        >
-          <span class="text-xs font-mono text-mute uppercase tracking-wider mb-1">LinkedIn</span>
-          <span class="text-base font-medium text-ink group-hover:text-link transition-colors">linkedin.com/in/moab786</span>
-        </a>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-14 border-b border-charcoal-rule">
+      <!-- Left Expressive Conversion Statement -->
+      <div class="lg:col-span-7">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-paper/55 font-medium mb-4">
+          Available for Internships & Collaboration
+        </p>
+        <h2 class="text-[2.1rem] sm:text-[2.75rem] md:text-[3.25rem] font-medium tracking-[-0.03em] leading-[1.08] text-paper">
+          Open to roles in Robotics, Applied AI/ML, or{' '}
+          <a
+            href={`mailto:${email}`}
+            class="text-vermilion underline decoration-2 underline-offset-[7px] hover:opacity-85 transition-opacity"
+          >
+            say hello →
+          </a>
+        </h2>
       </div>
 
-      <!-- Action Button Row -->
-      <div class="flex flex-wrap items-center gap-4">
-        <a 
-          href={`mailto:${email}`} 
-          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-on-primary font-medium text-sm hover:bg-ink/90 transition-colors"
+      <!-- Right Dual Pill Stack (100x-bot footer pattern) -->
+      <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3.5">
+        <a
+          href={resume_pdf}
+          download
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-charcoal-pill text-ink text-sm font-medium hover:bg-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
         >
-          Send an Email
-        </a>
-        <a 
-          href={resume_pdf} 
-          download 
-          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-canvas text-ink border border-hairline font-medium text-sm shadow-level-1 hover:bg-canvas-soft transition-colors gap-2"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
           <span>Download Resume PDF</span>
+          <span aria-hidden="true">→</span>
         </a>
+
+        <button
+          id="copy-email-btn"
+          type="button"
+          data-email={email}
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-charcoal-border text-paper text-sm font-medium hover:border-paper/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+        >
+          <span>Copy {email}</span>
+        </button>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    const original = copyBtn.textContent?.trim() || 'Copy email';
+    copyBtn.addEventListener('click', async () => {
+      const addr = copyBtn.getAttribute('data-email');
+      if (!addr) return;
+      try {
+        await navigator.clipboard.writeText(addr);
+        copyBtn.textContent = 'Copied to clipboard ✓';
+        setTimeout(() => {
+          copyBtn.textContent = original;
+        }, 2200);
+      } catch {
+        window.location.href = `mailto:${addr}`;
+      }
+    });
+  }
+</script>

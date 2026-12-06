@@ -1,6 +1,7 @@
 ---
 title: "FlowOps"
 tags: ["Python", "FastAPI", "Astro", "Notion API", "Groq/Gemini"]
+domains: ["fullstack", "vision-ai"]
 date: "2026"
 context: "Hackathon Project"
 featured: true
