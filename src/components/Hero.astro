@@ -1,30 +1,44 @@
 ---
 import { resume_pdf, email } from '../data/meta';
+
+const tickerItems = [
+  "ROS 2 Humble & Nav2",
+  "Shodh Udaan 2.0 Award",
+  "e-Yantra Top 10–30 Nationally",
+  "YOLOv11s Equipment Vision",
+  "91.19% Skin Lesion Ensemble",
+  "Django · FastAPI · PostgreSQL",
+  "SPIE Student Chapter Website Head",
+  "ELITE Research Fellow '25 & '26"
+];
 ---
 
-<section class="bg-paper pt-6 pb-10 sm:pt-10 sm:pb-14 md:pt-14 md:pb-16 px-5 md:px-8" id="hero">
-  <div class="max-w-[1280px] mx-auto">
+<section class="relative overflow-hidden bg-paper pt-6 sm:pt-10 md:pt-14" id="hero">
+  <!-- Subtle Faded Architectural Grid (pure CSS) -->
+  <div class="hero-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative max-w-[1280px] mx-auto px-5 md:px-8 pb-10 sm:pb-14 md:pb-16">
     <!-- Editorial Split Opening (Photo first on mobile, right side on lg+) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
       <!-- Claim & Supporting Prose -->
       <div class="order-2 lg:order-1 lg:col-span-8 flex flex-col items-start">
-        <h1 class="text-[1.95rem] sm:text-[3.1rem] lg:text-[4.35rem] font-medium tracking-[-0.03em] leading-[1.06] sm:leading-[1.03] text-ink">
+        <h1 class="hero-rise text-[1.95rem] sm:text-[3.1rem] lg:text-[4.35rem] font-medium tracking-[-0.03em] leading-[1.06] sm:leading-[1.03] text-ink">
           I build systems that{' '}
-          <span class="font-serif italic font-normal">see, move, and think.</span>
+          <span class="font-serif italic font-normal underline decoration-vermilion/60 decoration-2 underline-offset-[6px]">see, move, and think.</span>
         </h1>
 
-        <p class="mt-4 sm:mt-6 text-[0.94rem] sm:text-lg md:text-[1.22rem] text-ink-body leading-[1.55] max-w-2xl">
+        <p class="hero-rise hero-rise-delay-1 mt-4 sm:mt-6 text-[0.94rem] sm:text-lg md:text-[1.22rem] text-ink-body leading-[1.55] max-w-2xl">
           Electronics undergraduate building ROS 2 autonomous robots, computer vision pipelines, and Django/FastAPI software that real people actually use.
         </p>
 
         <!-- Dual Action Grammar: Contained Pill + Editorial Underlined Links -->
-        <div class="mt-6 sm:mt-9 flex flex-wrap items-center gap-x-5 sm:gap-x-7 gap-y-3">
+        <div class="hero-rise hero-rise-delay-2 mt-6 sm:mt-9 flex flex-wrap items-center gap-x-5 sm:gap-x-7 gap-y-3">
           <a
             href="#projects"
-            class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-ink text-paper text-[13px] sm:text-sm font-medium hover:bg-ink/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            class="group inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-ink text-paper text-[13px] sm:text-sm font-medium hover:bg-ink/88 transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
             <span>Explore selected work</span>
-            <span aria-hidden="true">↓</span>
+            <span class="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true">↓</span>
           </a>
 
           <a
@@ -47,23 +61,87 @@ import { resume_pdf, email } from '../data/meta';
         </div>
       </div>
 
-      <!-- Crisp Editorial Portrait Card (Flat 1px border, full color) -->
-      <div class="order-1 lg:order-2 lg:col-span-4 w-full max-w-[235px] sm:max-w-[290px] lg:max-w-none mx-auto lg:mx-0">
-        <figure class="bg-paper border border-ink rounded-[6px] overflow-hidden">
-          <div class="aspect-[4/4.2] overflow-hidden bg-paper-muted">
-            <img
-              src="/profile.png"
-              alt="Mohd Abdullah — Electronics & Robotics Engineer"
-              class="w-full h-full object-cover object-top"
-              loading="eager"
-            />
-          </div>
-          <figcaption class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-[11px] sm:text-xs">
-            <span class="font-medium text-ink">Mohd Abdullah</span>
-            <span class="text-ink-mute">DU Batch 2024–2028</span>
-          </figcaption>
-        </figure>
+      <!-- Tactile 3D Pointer-Reactive Portrait Card -->
+      <div class="hero-rise hero-rise-delay-3 order-1 lg:order-2 lg:col-span-4 w-full max-w-[235px] sm:max-w-[290px] lg:max-w-none mx-auto lg:mx-0">
+        <div id="portrait-stage" style="perspective: 900px;">
+          <figure
+            id="portrait-card"
+            class="relative bg-paper border border-ink rounded-[6px] overflow-hidden transition-transform duration-200 ease-out will-change-transform"
+          >
+            <div class="aspect-[4/4.2] overflow-hidden bg-paper-muted relative">
+              <img
+                src="/profile.jpg"
+                alt="Mohd Abdullah — Electronics & Robotics Engineer"
+                class="w-full h-full object-cover object-top"
+                loading="eager"
+              />
+              <div
+                id="portrait-sheen"
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+              ></div>
+            </div>
+            <figcaption class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+              <span class="font-medium text-ink">Mohd Abdullah</span>
+              <span class="text-ink-mute">DU Batch 2024–2028</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Kinetic Editorial Ticker Strip (MotionSites-inspired, pauses on hover) -->
+  <div class="ticker-wrap relative border-y border-rule bg-paper-muted/80 py-2.5 overflow-hidden" aria-label="Engineering Highlights">
+    <div class="ticker-track text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-ink-body">
+      {[0, 1].map(() => (
+        <div class="flex items-center shrink-0">
+          {tickerItems.map(item => (
+            <span class="inline-flex items-center whitespace-nowrap">
+              <span class="px-4">{item}</span>
+              <span class="text-ink-mute select-none" aria-hidden="true">✦</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
+
+<script>
+  const stage = document.getElementById('portrait-stage');
+  const card = document.getElementById('portrait-card');
+  const sheen = document.getElementById('portrait-sheen');
+
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (stage && card && canHover && !reducedMotion) {
+    let rafId = 0;
+
+    stage.addEventListener('pointermove', (e) => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const rect = stage.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 6;
+        const ry = (px - 0.5) * 7;
+
+        card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(4px)`;
+        card.style.boxShadow = '4px 4px 0 0 #171707';
+        if (sheen) {
+          sheen.style.opacity = '1';
+          sheen.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(254, 255, 250, 0.22), transparent 55%)`;
+        }
+      });
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      card.style.transform = '';
+      card.style.boxShadow = '';
+      if (sheen) sheen.style.opacity = '0';
+    });
+  }
+</script>

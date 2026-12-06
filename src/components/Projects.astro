@@ -71,7 +71,7 @@ const filters = [
 <section class="bg-paper pt-8 pb-14 sm:pt-10 sm:pb-20 md:pt-12 md:pb-24 px-5 md:px-8" id="projects">
   <div class="max-w-[1280px] mx-auto">
     <!-- Editorial Header -->
-    <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10 md:mb-12">
+    <div class="reveal text-center max-w-3xl mx-auto mb-8 sm:mb-10 md:mb-12">
       <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
         Selected Engineering
       </p>
@@ -115,7 +115,8 @@ const filters = [
             data-project-card
             data-project-id={project.id}
             data-domains={domainsAttr}
-            class={`${style.span} ${style.bg} border border-ink rounded-[6px] p-5 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5`}
+            style={`--reveal-delay: ${idx * 65}ms;`}
+            class={`reveal card-tactile ${style.span} ${style.bg} border border-ink rounded-[6px] p-5 sm:p-7 flex flex-col justify-between group/card`}
           >
             <div>
               <!-- Top Category Label & Date -->
@@ -126,22 +127,28 @@ const filters = [
                 <span class="text-[11px] sm:text-xs text-ink-mute shrink-0">{project.data.date}</span>
               </div>
 
-              <!-- Framed Visual -->
+              <!-- Framed Visual with Hover-Only Frosted Corner Pill -->
               {project.data.image && (
                 <button
                   type="button"
                   data-open-project={project.id}
                   aria-label={`Open case study for ${project.data.title}`}
-                  class={`block w-full mb-4 sm:mb-5 rounded-[4px] border border-ink bg-paper overflow-hidden cursor-pointer group ${
+                  class={`relative block w-full mb-4 sm:mb-5 rounded-[4px] border border-ink bg-paper overflow-hidden cursor-pointer group ${
                     isLead ? 'aspect-[16/9]' : 'aspect-[16/10]'
                   }`}
                 >
                   <img
                     src={project.data.image}
                     alt={project.data.imageAlt || project.data.title}
-                    class="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                    class="w-full h-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                     loading="lazy"
                   />
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-paper/85 backdrop-blur-sm border border-ink/30 text-[11px] font-medium text-ink opacity-0 translate-y-1 transition-all duration-200 group-hover/card:opacity-100 group-hover/card:translate-y-0"
+                  >
+                    Case study ↗
+                  </span>
                 </button>
               )}
 
@@ -198,19 +205,20 @@ const filters = [
     </div>
   </div>
 
-  <!-- Slide-Over Case Study Detail Drawer -->
+  <!-- Slide-Over Case Study Detail Drawer (GPU animated) -->
   <div
     id="case-study-drawer"
-    class="fixed inset-0 z-50 hidden"
+    class="fixed inset-0 z-50 pointer-events-none invisible"
+    aria-hidden="true"
     role="dialog"
     aria-modal="true"
     aria-labelledby="drawer-title"
   >
     <!-- Backdrop -->
-    <div id="drawer-backdrop" class="fixed inset-0 bg-ink/45 transition-opacity"></div>
+    <div id="drawer-backdrop" class="fixed inset-0 bg-ink/45 opacity-0 transition-opacity duration-300 ease-out"></div>
 
     <!-- Drawer Panel -->
-    <div class="fixed inset-y-0 right-0 w-full max-w-2xl bg-paper border-l border-ink flex flex-col">
+    <div id="drawer-panel" class="fixed inset-y-0 right-0 w-full max-w-2xl bg-paper border-l border-ink flex flex-col translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
       <!-- Sticky Top Controls -->
       <div class="px-6 py-4 border-b border-rule flex items-center justify-between gap-4 bg-paper">
         <div class="flex items-center gap-3">
@@ -337,6 +345,7 @@ const filters = [
   // Case study drawer logic
   const drawer = document.getElementById('case-study-drawer');
   const backdrop = document.getElementById('drawer-backdrop');
+  const panel = document.getElementById('drawer-panel');
   const closeBtn = document.getElementById('drawer-close');
   const prevBtn = document.getElementById('drawer-prev');
   const nextBtn = document.getElementById('drawer-next');
@@ -473,15 +482,31 @@ const filters = [
     const idx = projects.findIndex(p => p.id === projectId);
     if (idx === -1 || !drawer) return;
     renderProject(idx);
-    drawer.classList.remove('hidden');
+    drawer.classList.remove('invisible', 'pointer-events-none');
+    drawer.setAttribute('aria-hidden', 'false');
+    void drawer.offsetWidth;
+    backdrop?.classList.remove('opacity-0');
+    backdrop?.classList.add('opacity-100');
+    panel?.classList.remove('translate-x-full');
+    panel?.classList.add('translate-x-0');
     document.body.style.overflow = 'hidden';
     closeBtn?.focus();
   }
 
   function closeDrawer() {
     if (!drawer) return;
-    drawer.classList.add('hidden');
+    backdrop?.classList.remove('opacity-100');
+    backdrop?.classList.add('opacity-0');
+    panel?.classList.remove('translate-x-0');
+    panel?.classList.add('translate-x-full');
+    drawer.classList.add('pointer-events-none');
+    drawer.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    setTimeout(() => {
+      if (drawer.getAttribute('aria-hidden') === 'true') {
+        drawer.classList.add('invisible');
+      }
+    }, 300);
   }
 
   document.querySelectorAll<HTMLElement>('[data-open-project]').forEach(btn => {
@@ -501,7 +526,7 @@ const filters = [
   });
 
   document.addEventListener('keydown', (e) => {
-    if (!drawer || drawer.classList.contains('hidden')) return;
+    if (!drawer || drawer.getAttribute('aria-hidden') === 'true') return;
     if (e.key === 'Escape') closeDrawer();
     if (e.key === 'ArrowLeft') renderProject((activeIdx - 1 + projects.length) % projects.length);
     if (e.key === 'ArrowRight') renderProject((activeIdx + 1) % projects.length);

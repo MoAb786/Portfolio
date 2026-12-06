@@ -1,6 +1,7 @@
 ---
 const skillCategories = [
   {
+    layer: "hardware",
     category: "Robotics & Embedded",
     items: [
       "ROS 2 (Humble)",
@@ -13,6 +14,7 @@ const skillCategories = [
     ]
   },
   {
+    layer: "vision",
     category: "Machine Learning / AI",
     items: [
       "CNNs, EfficientNetB0",
@@ -25,6 +27,7 @@ const skillCategories = [
     ]
   },
   {
+    layer: "web",
     category: "Web & Backend",
     items: [
       "Django, FastAPI",
@@ -35,6 +38,7 @@ const skillCategories = [
     ]
   },
   {
+    layer: "hardware web vision",
     category: "Programming",
     items: [
       "Python",
@@ -45,6 +49,7 @@ const skillCategories = [
     ]
   },
   {
+    layer: "hardware vision web",
     category: "Tools & Platforms",
     items: [
       "Git / GitHub",
@@ -59,8 +64,8 @@ const skillCategories = [
 
 <section class="bg-paper pt-12 pb-14 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24 px-5 md:px-8 border-t border-rule" id="skills">
   <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
-    <!-- Left Editorial Column + Line-Art Interlude -->
-    <div class="lg:col-span-4 flex flex-col justify-between gap-6 sm:gap-8">
+    <!-- Left Editorial Column + Interactive Stepped Stack -->
+    <div class="reveal lg:col-span-4 flex flex-col justify-between gap-6 sm:gap-8">
       <div>
         <p class="text-[11px] uppercase tracking-[0.14em] text-ink-mute font-medium mb-2.5 sm:mb-3">
           Capabilities
@@ -74,27 +79,50 @@ const skillCategories = [
         </p>
       </div>
 
-      <!-- Stepped Stack Motif (100x-bot layered card grammar) -->
-      <div class="hidden lg:flex flex-col items-start pt-2 max-w-[300px]" aria-hidden="true">
-        <div class="w-[78%] px-4 py-2.5 rounded-t-[6px] border border-ink bg-paper flex items-center justify-between text-xs">
+      <!-- Interactive Stepped Stack Motif (hover or click to highlight matching tools) -->
+      <div class="hidden lg:flex flex-col items-start pt-2 max-w-[300px]" id="stack-layers">
+        <button
+          type="button"
+          data-layer-btn="hardware"
+          aria-pressed="false"
+          class="layer-btn w-[78%] px-4 py-2.5 rounded-t-[6px] border border-ink bg-paper flex items-center justify-between text-xs cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#171707]"
+        >
           <span class="font-medium text-ink">Hardware &amp; Sensors</span>
           <span class="font-mono text-[11px] text-ink-mute">01</span>
-        </div>
-        <div class="-mt-px w-[90%] px-4 py-2.5 rounded-tr-[6px] border border-ink bg-pastel-lavender flex items-center justify-between text-xs">
+        </button>
+        <button
+          type="button"
+          data-layer-btn="vision"
+          aria-pressed="false"
+          class="layer-btn -mt-px w-[90%] px-4 py-2.5 rounded-tr-[6px] border border-ink bg-pastel-lavender flex items-center justify-between text-xs cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#171707]"
+        >
           <span class="font-medium text-ink">Vision &amp; Models</span>
           <span class="font-mono text-[11px] text-ink-body">02</span>
-        </div>
-        <div class="-mt-px w-full px-4 py-3 rounded-b-[6px] rounded-tr-[6px] border border-ink bg-pastel-sage flex items-center justify-between text-sm">
+        </button>
+        <button
+          type="button"
+          data-layer-btn="web"
+          aria-pressed="false"
+          class="layer-btn -mt-px w-full px-4 py-3 rounded-b-[6px] rounded-tr-[6px] border border-ink bg-pastel-sage flex items-center justify-between text-sm cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#171707]"
+        >
           <span class="font-medium text-ink">Production Systems</span>
           <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-ink text-paper text-[10px]">✓</span>
-        </div>
+        </button>
+        <p class="mt-2.5 text-[11px] font-mono text-ink-mute">
+          Hover or click a layer to highlight matching tools →
+        </p>
       </div>
     </div>
 
     <!-- Right Specification Index -->
     <div class="lg:col-span-8 divide-y divide-rule border-y border-rule">
-      {skillCategories.map((group) => (
-        <div class="py-4 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+      {skillCategories.map((group, idx) => (
+        <div
+          data-skill-row
+          data-skill-layers={group.layer}
+          style={`--reveal-delay: ${idx * 45}ms;`}
+          class="reveal py-4 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline transition-opacity duration-200"
+        >
           <h3 class="sm:col-span-4 text-[13px] sm:text-sm font-medium text-ink">
             {group.category}
           </h3>
@@ -106,3 +134,46 @@ const skillCategories = [
     </div>
   </div>
 </section>
+
+<script>
+  const layerBtns = document.querySelectorAll<HTMLButtonElement>('[data-layer-btn]');
+  const skillRows = document.querySelectorAll<HTMLElement>('[data-skill-row]');
+  let lockedLayer: string | null = null;
+
+  function applyLayerHighlight(layer: string | null) {
+    skillRows.forEach(row => {
+      if (!layer) {
+        row.classList.remove('opacity-35');
+        return;
+      }
+      const layers = (row.getAttribute('data-skill-layers') || '').split(' ');
+      row.classList.toggle('opacity-35', !layers.includes(layer));
+    });
+
+    layerBtns.forEach(btn => {
+      const btnLayer = btn.getAttribute('data-layer-btn');
+      const isSelected = lockedLayer === btnLayer;
+      btn.setAttribute('aria-pressed', String(isSelected));
+      btn.classList.toggle('translate-x-1', isSelected);
+      btn.classList.toggle('shadow-[3px_3px_0_0_#171707]', isSelected);
+    });
+  }
+
+  layerBtns.forEach(btn => {
+    const layer = btn.getAttribute('data-layer-btn');
+    if (!layer) return;
+
+    btn.addEventListener('mouseenter', () => {
+      if (!lockedLayer) applyLayerHighlight(layer);
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      if (!lockedLayer) applyLayerHighlight(null);
+    });
+
+    btn.addEventListener('click', () => {
+      lockedLayer = lockedLayer === layer ? null : layer;
+      applyLayerHighlight(lockedLayer);
+    });
+  });
+</script>

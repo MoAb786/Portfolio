@@ -50,3 +50,109 @@
     color: var(--color-paper);
   }
 }
+
+/* Subtle architectural grid for Hero (MotionSites-inspired, warm hairline) */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 7, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 7, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 35%, transparent 100%);
+}
+
+/* Editorial masked line entrance (GPU transform, fast initial paint) */
+@keyframes mask-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-rise {
+  animation: mask-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-rise-delay-2 {
+  animation-delay: 160ms;
+}
+
+.hero-rise-delay-3 {
+  animation-delay: 220ms;
+}
+
+/* Pure-CSS lightweight editorial ticker marquee */
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Tactile crisp neo-editorial card hover lift (flat ink offset, zero blur) */
+.card-tactile {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .card-tactile:hover {
+    transform: translate3d(-2px, -3px, 0);
+    box-shadow: 4px 4px 0 0 #171707;
+  }
+}
+
+/* Scroll-triggered reveal (progressive enhancement via .reveal-ready on html) */
+.reveal {
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-rise,
+  .ticker-track {
+    animation: none !important;
+  }
+  .reveal,
+  .card-tactile {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
