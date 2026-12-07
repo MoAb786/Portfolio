@@ -7,11 +7,11 @@
 // - Parks cleanly beside the Footer on the right (no footer photo box), and lifts off on upward scroll.
 ---
 
-<!-- Cast Shadow Layer (tracks beneath plane; hugs edge when plane passes behind cards) -->
+<!-- Cast Shadow Layer (tracks beneath plane in front of all page sections) -->
 <div
   id="origami-shadow"
   aria-hidden="true"
-  class="pointer-events-none fixed top-0 left-0 z-[14] opacity-0 will-change-transform"
+  class="pointer-events-none fixed top-0 left-0 z-[29] opacity-0 will-change-transform"
   style="width: 76px; height: 26px; margin-left: -38px; margin-top: -13px;"
 >
   <div
@@ -20,11 +20,11 @@
   ></div>
 </div>
 
-<!-- 3D Origami Paper Plane (z-[15] so z-[20] cards occlude it & z-[10] cards sit behind it) -->
+<!-- 3D Origami Paper Plane (z-[30] stays in front of all projects/sections, below sticky Navbar z-40 & Drawer z-50) -->
 <div
   id="origami-plane"
   aria-hidden="true"
-  class="pointer-events-none fixed top-0 left-0 z-[15] opacity-0 will-change-transform"
+  class="pointer-events-none fixed top-0 left-0 z-[30] opacity-0 will-change-transform"
   style="width: 78px; height: 78px; margin-left: -39px; margin-top: -39px; perspective: 600px;"
 >
   <div id="origami-plane-body" class="relative w-full h-full will-change-transform" style="transform-style: preserve-3d;">
@@ -160,20 +160,20 @@
       // 0: Hero portrait center (right)
       pts.push({ x: heroBox.x, y: heroBox.y, depth: 1, bank: 0, scale: baseScale });
 
-      // 1: Gentle drift left-center across About / behind Project 1
+      // 1: Gentle drift left-center across About / in front of Project 1
       pts.push({
         x: clampX(vw * 0.30),
         y: p1 ? p1.y - 20 : heroBox.y + 420,
-        depth: -1,
+        depth: 1,
         bank: -10,
         scale: baseScale * 0.94,
       });
 
-      // 2: Smooth wave back right-center across Projects (behind Project 4)
+      // 2: Smooth wave back right-center across Projects (in front of Project 4)
       pts.push({
         x: clampX(vw * 0.68),
         y: p4 ? p4.y - 10 : heroBox.y + 1000,
-        depth: -1,
+        depth: 1,
         bank: 10,
         scale: baseScale * 0.96,
       });
