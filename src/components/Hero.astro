@@ -80,6 +80,19 @@ const tickerItems = [
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
               ></div>
+              <!-- Origami Wing-Fold Overlays (revealed during scroll fold) -->
+              <div
+                id="hero-fold-left"
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-0 origin-right will-change-transform"
+                style="background: linear-gradient(135deg, #fefffa 0%, #e7e6dc 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 58%); border-right: 1px solid rgba(23,23,7,0.2);"
+              ></div>
+              <div
+                id="hero-fold-right"
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-0 origin-left will-change-transform"
+                style="background: linear-gradient(225deg, #f4f4ee 0%, #deddd3 100%); clip-path: polygon(0 0, 100% 0, 100% 58%, 0 100%); border-left: 1px solid rgba(23,23,7,0.2);"
+              ></div>
             </div>
             <figcaption class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-[11px] sm:text-xs">
               <span class="font-medium text-ink">Mohd Abdullah</span>
@@ -120,6 +133,7 @@ const tickerItems = [
     let rafId = 0;
 
     stage.addEventListener('pointermove', (e) => {
+      if (card.dataset.folded === 'true') return;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         const rect = stage.getBoundingClientRect();
@@ -139,7 +153,9 @@ const tickerItems = [
 
     stage.addEventListener('pointerleave', () => {
       if (rafId) cancelAnimationFrame(rafId);
-      card.style.transform = '';
+      if (card.dataset.folded !== 'true') {
+        card.style.transform = '';
+      }
       card.style.boxShadow = '';
       if (sheen) sheen.style.opacity = '0';
     });

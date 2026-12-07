@@ -8,11 +8,13 @@ import Skills from '../components/Skills.astro';
 import Experience from '../components/Experience.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import OrigamiPlane from '../components/OrigamiPlane.astro';
 import { site_title, site_description } from '../data/meta';
 ---
 
 <Layout title={site_title} description={site_description}>
   <Navbar />
+  <OrigamiPlane />
   <main>
     <Hero />
     <About />

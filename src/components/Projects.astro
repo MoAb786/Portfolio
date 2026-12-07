@@ -91,7 +91,7 @@ const filters = [
             data-project-id={project.id}
             data-domains={domainsAttr}
             style={`--reveal-delay: ${idx * 65}ms;`}
-            class="reveal group/card py-6 md:py-8 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
+            class={`reveal group/card relative py-6 md:py-8 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between ${idx === 0 ? 'z-[20] bg-paper' : 'z-[10]'}`}
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3.5 text-[11px] font-mono uppercase tracking-[0.08em] text-ink-mute">
@@ -170,7 +170,7 @@ const filters = [
             data-project-id={project.id}
             data-domains={domainsAttr}
             style={`--reveal-delay: ${(idx + 2) * 60}ms;`}
-            class="reveal group/card py-6 md:py-7 md:px-5 flex flex-col justify-between"
+            class={`reveal group/card relative py-6 md:py-7 md:px-5 flex flex-col justify-between ${idx === 1 ? 'z-[20] bg-paper' : 'z-[10]'}`}
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3.5 text-[11px] font-mono uppercase tracking-[0.08em] text-ink-mute">
