@@ -72,6 +72,11 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const heroCard = document.getElementById('portrait-card');
+  const heroRig = document.getElementById('origami-hero-rig');
+  const wingLeft = document.getElementById('wing-left-hinge');
+  const wingRight = document.getElementById('wing-right-hinge');
+  const flapTL = document.getElementById('flap-tl');
+  const flapTR = document.getElementById('flap-tr');
   const footerEl = document.querySelector('footer');
   const footerGrid = document.getElementById('footer-grid');
   const footerPerch = document.getElementById('footer-plane-perch');
@@ -95,11 +100,15 @@
     let targetProgress = 0;
     let visualProgress = 0;
     let lastVisualProgress = 0;
+    let flightVisualT = 0;
     let scrollDir = 1; // 1 = downward, -1 = upward (flips plane nose!)
     let currentHeading = 125;
     let currentBank = 0;
     let lastWakeX = -9999;
     let lastWakeY = -9999;
+    let foldStartTime = 0;
+    let foldTimerId: number | null = null;
+    let isBooting = true;
     let animActive = false;
 
     const clamp = (v: number, min = 0, max = 1) => Math.max(min, Math.min(max, v));
@@ -279,18 +288,94 @@
       if (isPlaneOut) {
         if (heroCard!.dataset.folded !== 'true') {
           heroCard!.dataset.folded = 'true';
-          heroCard!.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease';
-          heroCard!.style.transform = 'scale(0.84) rotateY(16deg)';
+          foldStartTime = isBooting ? performance.now() - 500 : performance.now();
+          if (foldTimerId) {
+            window.clearTimeout(foldTimerId);
+            foldTimerId = null;
+          }
+
+          // Instant swap from flat resting portrait card to the exact-pixel 3D origami rig
+          heroCard!.style.transition = 'opacity 30ms linear';
           heroCard!.style.opacity = '0';
           heroCard!.style.pointerEvents = 'none';
+
+          if (heroRig && wingLeft && wingRight && flapTL && flapTR) {
+            // Reset to flat unfolded pose without transition so Beat 1 starts crisp
+            heroRig.style.transition = 'none';
+            wingLeft.style.transition = 'none';
+            wingRight.style.transition = 'none';
+            flapTL.style.transition = 'none';
+            flapTR.style.transition = 'none';
+
+            heroRig.style.opacity = '1';
+            heroRig.style.transform = 'rotateX(0deg) rotateZ(0deg) scale(1)';
+            wingLeft.style.transform = 'rotateY(0deg)';
+            wingRight.style.transform = 'rotateY(0deg)';
+            flapTL.style.transform = 'rotateY(0deg)';
+            flapTR.style.transform = 'rotateY(0deg)';
+
+            // Force reflow once so CSS transitions fire reliably on next styles
+            void heroRig.offsetWidth;
+
+            // Beat 1 (0 -> 200ms): Top-left & top-right photo corners fold forward along 45deg diagonals into a dart nose
+            flapTL.style.transition = 'transform 200ms cubic-bezier(0.25, 0.85, 0.35, 1)';
+            flapTR.style.transition = 'transform 200ms cubic-bezier(0.25, 0.85, 0.35, 1)';
+            flapTL.style.transform = 'rotateY(172deg)';
+            flapTR.style.transform = 'rotateY(-172deg)';
+
+            // Beat 2 (140ms -> 380ms): Left & right wings hinge inward (+66/-66deg V-fold), tilt & shrink to plane size,
+            // overlapping cleanly with #origami-plane crossfade (280ms -> 390ms)
+            wingLeft.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 130ms';
+            wingRight.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 130ms';
+            wingLeft.style.transform = 'rotateY(66deg)';
+            wingRight.style.transform = 'rotateY(-66deg)';
+
+            heroRig.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1) 130ms, opacity 120ms ease 300ms';
+            heroRig.style.transform = 'rotateX(54deg) rotateZ(-28deg) scale(0.28)';
+            heroRig.style.opacity = '0';
+          }
         }
       } else {
         if (heroCard!.dataset.folded !== 'false') {
           heroCard!.dataset.folded = 'false';
-          heroCard!.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
-          heroCard!.style.transform = '';
-          heroCard!.style.opacity = '1';
-          heroCard!.style.pointerEvents = '';
+          if (foldTimerId) {
+            window.clearTimeout(foldTimerId);
+            foldTimerId = null;
+          }
+
+          if (heroRig && wingLeft && wingRight && flapTL && flapTR) {
+            // Unfold smoothly in reverse: wings open & card scales up (0->240ms), then top corners open (180->400ms)
+            heroRig.style.transition = 'opacity 90ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+            heroRig.style.opacity = '1';
+            heroRig.style.transform = 'rotateX(0deg) rotateZ(0deg) scale(1)';
+
+            wingLeft.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+            wingRight.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+            wingLeft.style.transform = 'rotateY(0deg)';
+            wingRight.style.transform = 'rotateY(0deg)';
+
+            flapTL.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 170ms';
+            flapTR.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 170ms';
+            flapTL.style.transform = 'rotateY(0deg)';
+            flapTR.style.transform = 'rotateY(0deg)';
+
+            // Once unfolded, restore resting #portrait-card seamlessly
+            foldTimerId = window.setTimeout(() => {
+              if (heroCard!.dataset.folded === 'false') {
+                heroCard!.style.transition = 'opacity 40ms linear';
+                heroCard!.style.transform = '';
+                heroCard!.style.opacity = '1';
+                heroCard!.style.pointerEvents = '';
+                heroRig.style.transition = 'opacity 60ms linear 20ms';
+                heroRig.style.opacity = '0';
+              }
+            }, 400);
+          } else {
+            heroCard!.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+            heroCard!.style.transform = '';
+            heroCard!.style.opacity = '1';
+            heroCard!.style.pointerEvents = '';
+          }
         }
       }
     }
@@ -319,12 +404,28 @@
       // Phase-locked virtual scrollY eliminates slow-scroll bounce/jitter completely
       const virtualSy = p * maxScroll;
 
-      // Instant, crisp launch at top; stays visible and parks beside Footer at bottom!
+      // Instant, crisp launch threshold; no low-opacity scroll trap or time/position gap
       const launchThreshold = 0.006;
       const isLaunched = p > launchThreshold;
       setHeroCardState(isLaunched);
 
-      const planeAlpha = smoothstep(launchThreshold, launchThreshold + 0.015, p);
+      const foldElapsed = isLaunched ? performance.now() - foldStartTime : 0;
+      // Crossfades directly on top of the folded hero rig (280ms -> 380ms) at full opacity
+      const planeAlpha = isLaunched ? smoothstep(270, 375, foldElapsed) : 0;
+      const targetFlightT = isLaunched ? clamp((p - launchThreshold) / (1 - launchThreshold), 0, 1) : 0;
+
+      // Hold flight at 0 during the fold so the plane spawns at the EXACT folded card spot, then swoop smoothly out
+      if (!isLaunched) {
+        flightVisualT = 0;
+      } else if (isBooting) {
+        flightVisualT = targetFlightT;
+      } else if (foldElapsed < 290) {
+        flightVisualT = 0;
+      } else {
+        const fDiff = targetFlightT - flightVisualT;
+        flightVisualT += fDiff * 0.14;
+        if (Math.abs(fDiff) < 0.00015) flightVisualT = targetFlightT;
+      }
 
       if (planeAlpha <= 0.01) {
         plane!.style.opacity = '0';
@@ -333,11 +434,21 @@
         lastWakeY = -9999;
         updateWakeReactions(-9999, -9999, 0);
       } else {
-        const flightT = clamp((p - launchThreshold) / (1 - launchThreshold), 0, 1);
+        const flightT = flightVisualT;
         const pos = sampleSpline(flightT);
 
-        const rawViewX = pos.x - sx;
-        const rawViewY = pos.y - virtualSy;
+        // Lock launch viewport origin to the live folded hero rig center during handoff, then blend cleanly onto spline
+        let rawViewX = pos.x - sx;
+        let rawViewY = pos.y - virtualSy;
+        const handoffBlend = smoothstep(0.0, 0.04, flightT);
+
+        if (handoffBlend < 1 && heroRig) {
+          const rigRect = heroRig.getBoundingClientRect();
+          const rigCenterX = rigRect.left + rigRect.width / 2;
+          const rigCenterY = rigRect.top + rigRect.height / 2;
+          rawViewX = lerp(rigCenterX, rawViewX, handoffBlend);
+          rawViewY = lerp(rigCenterY, rawViewY, handoffBlend);
+        }
 
         // Viewport-relative vertical corridor during flight, smoothly locking onto Hero / Footer Y at ends
         const topLock = 1 - smoothstep(0.0, 0.06, flightT);
@@ -360,6 +471,8 @@
         const targetBank = lerp(clamp((pos.bank * scrollDir) + headingDelta * 0.25, -24, 24), 0, parkBlend);
         currentBank = lerp(currentBank, targetBank, 0.14);
         const bankScaleY = 1 - Math.abs(currentBank) * 0.008;
+        const launchGrow = lerp(0.82, 1.0, smoothstep(280, 420, foldElapsed));
+        const activeScale = pos.scale * launchGrow;
 
         // Throttled wake check (only when plane moved >= 10px) avoids per-frame layout thrashing
         if (Math.hypot(rawViewX - lastWakeX, finalY - lastWakeY) >= 10) {
@@ -371,18 +484,18 @@
         plane!.style.opacity = String(planeAlpha.toFixed(3));
         plane!.style.transform = `translate3d(${rawViewX.toFixed(2)}px, ${finalY.toFixed(2)}px, 0)`;
 
-        planeBody!.style.transform = `rotate(${currentHeading.toFixed(2)}deg) scale(${pos.scale.toFixed(3)}, ${(pos.scale * bankScaleY).toFixed(3)})`;
+        planeBody!.style.transform = `rotate(${currentHeading.toFixed(2)}deg) scale(${activeScale.toFixed(3)}, ${(activeScale * bankScaleY).toFixed(3)})`;
 
         if (contrail) {
           const speedScale = 0.72 + Math.min(0.85, Math.abs(vel) * 0.025);
           contrail.style.transform = `translateY(-50%) scaleX(${speedScale.toFixed(2)})`;
-          contrail.style.opacity = String(clamp((0.28 + Math.abs(vel) * 0.025) * (1 - parkBlend), 0, 0.78));
+          contrail.style.opacity = String(clamp((0.28 + Math.abs(vel) * 0.025) * (1 - parkBlend) * handoffBlend, 0, 0.78));
         }
 
         const behindAmt = clamp(-pos.depth, 0, 1);
         const shadowOffsetX = lerp(14, 4, behindAmt);
         const shadowOffsetY = lerp(26, 8, behindAmt);
-        const shadowScale = lerp(1.0, 1.25, behindAmt) * pos.scale;
+        const shadowScale = lerp(1.0, 1.25, behindAmt) * activeScale;
         const shadowOpacity = planeAlpha * lerp(0.55, 0.92, behindAmt) * (1 - parkBlend * 0.6);
 
         shadow!.style.opacity = String(shadowOpacity.toFixed(3));
@@ -394,7 +507,9 @@
       }
 
       const angleStillTurning = planeAlpha > 0.05 && Math.abs(currentBank) > 0.8;
-      if (Math.abs(targetProgress - visualProgress) > 0.00015 || (Math.abs(vel) > 0.02 && angleStillTurning)) {
+      const foldStillHandingOff = isLaunched && foldElapsed < 440;
+      const flightCatchingUp = isLaunched && Math.abs(targetFlightT - flightVisualT) > 0.00015;
+      if (Math.abs(targetProgress - visualProgress) > 0.00015 || foldStillHandingOff || flightCatchingUp || (Math.abs(vel) > 0.02 && angleStillTurning)) {
         requestAnimationFrame(render);
       } else {
         animActive = false;
@@ -437,5 +552,6 @@
     visualProgress = targetProgress;
     lastVisualProgress = targetProgress;
     render();
+    isBooting = false;
   }
 </script>

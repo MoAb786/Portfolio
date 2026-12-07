@@ -63,7 +63,8 @@ const tickerItems = [
 
       <!-- Tactile 3D Pointer-Reactive Portrait Card -->
       <div class="hero-rise hero-rise-delay-3 order-1 lg:order-2 lg:col-span-4 w-full max-w-[235px] sm:max-w-[290px] lg:max-w-none mx-auto lg:mx-0">
-        <div id="portrait-stage" style="perspective: 900px;">
+        <div id="portrait-stage" class="relative" style="perspective: 1100px; transform-style: preserve-3d;">
+          <!-- Resting Rectangular Portrait Card (clean border & hover tilt at y=0) -->
           <figure
             id="portrait-card"
             class="relative bg-paper border border-ink rounded-[6px] overflow-hidden transition-transform duration-200 ease-out will-change-transform"
@@ -80,25 +81,116 @@ const tickerItems = [
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
               ></div>
-              <!-- Origami Wing-Fold Overlays (revealed during scroll fold) -->
-              <div
-                id="hero-fold-left"
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-0 origin-right will-change-transform"
-                style="background: linear-gradient(135deg, #fefffa 0%, #e7e6dc 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 58%); border-right: 1px solid rgba(23,23,7,0.2);"
-              ></div>
-              <div
-                id="hero-fold-right"
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-0 origin-left will-change-transform"
-                style="background: linear-gradient(225deg, #f4f4ee 0%, #deddd3 100%); clip-path: polygon(0 0, 100% 0, 100% 58%, 0 100%); border-left: 1px solid rgba(23,23,7,0.2);"
-              ></div>
             </div>
             <figcaption class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-[11px] sm:text-xs">
               <span class="font-medium text-ink">Mohd Abdullah</span>
               <span class="text-ink-mute">DU Batch 2024–2028</span>
             </figcaption>
           </figure>
+
+          <!-- True 3D Double-Hinged Origami Fold Rig (no overflow-hidden so preserve-3d stays intact!) -->
+          <div
+            id="origami-hero-rig"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 opacity-0 will-change-transform"
+            style="transform-style: preserve-3d; transform-origin: center center;"
+          >
+            <!-- LEFT WING HALF (hinges upward +Y along center 50% spine) -->
+            <div
+              id="wing-left-hinge"
+              class="absolute inset-0 will-change-transform"
+              style="transform-style: preserve-3d; transform-origin: 50% 50%;"
+            >
+              <!-- Left Base Cutout (top-left corner cut away cleanly to match folded flap) -->
+              <div
+                class="absolute inset-0 bg-paper border border-ink rounded-[6px] overflow-hidden"
+                style="clip-path: polygon(50% 0%, 50% 100%, 0% 100%, 0% 42.5%);"
+              >
+                <div class="aspect-[4/4.2] bg-paper-muted">
+                  <img src="/profile.jpg" alt="" class="w-full h-full object-cover object-top" />
+                </div>
+                <div class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+                  <span class="font-medium text-ink">Mohd Abdullah</span>
+                  <span class="text-ink-mute">DU Batch 2024–2028</span>
+                </div>
+              </div>
+
+              <!-- Square 1:1 Anchor so 45deg Diagonal Crease is Exact -->
+              <div class="absolute top-0 inset-x-0 aspect-square" style="transform-style: preserve-3d;">
+                <div style="position: absolute; inset: 0; transform-origin: 50% 0%; transform: rotate(45deg); transform-style: preserve-3d;">
+                  <div
+                    id="flap-tl"
+                    class="will-change-transform"
+                    style="position: absolute; inset: 0; transform-origin: 50% 0%; transform-style: preserve-3d;"
+                  >
+                    <div style="position: absolute; inset: 0; transform-origin: 50% 0%; transform: rotate(-45deg); transform-style: preserve-3d;">
+                      <!-- Front Face: Top-Left Corner of Photo -->
+                      <div
+                        class="absolute inset-0 border-t border-l border-ink rounded-tl-[6px] overflow-hidden"
+                        style="backface-visibility: hidden; clip-path: polygon(0% 0%, 50% 0%, 0% 50%);"
+                      >
+                        <img src="/profile.jpg" alt="" class="w-full h-[105%] object-cover object-top" />
+                      </div>
+                      <!-- Back Face: Crisp Paper Underside revealed when folded over (+172deg) -->
+                      <div
+                        class="absolute inset-0"
+                        style="backface-visibility: hidden; transform-origin: 50% 50%; transform: rotateY(180deg); clip-path: polygon(50% 0%, 100% 0%, 100% 50%); background: linear-gradient(225deg, #fefffa 0%, #eae9df 78%, #d6d5c8 100%); box-shadow: inset 0 0 0 1px rgba(23,23,7,0.35);"
+                      >
+                        <div class="w-full h-full border-t-2 border-[#f25c2a]/70"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT WING HALF (hinges upward -Y along center 50% spine) -->
+            <div
+              id="wing-right-hinge"
+              class="absolute inset-0 will-change-transform"
+              style="transform-style: preserve-3d; transform-origin: 50% 50%;"
+            >
+              <!-- Right Base Cutout -->
+              <div
+                class="absolute inset-0 bg-paper border border-ink rounded-[6px] overflow-hidden"
+                style="clip-path: polygon(50% 0%, 100% 42.5%, 100% 100%, 50% 100%);"
+              >
+                <div class="aspect-[4/4.2] bg-paper-muted">
+                  <img src="/profile.jpg" alt="" class="w-full h-full object-cover object-top" />
+                </div>
+                <div class="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-paper border-t border-ink flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+                  <span class="font-medium text-ink">Mohd Abdullah</span>
+                  <span class="text-ink-mute">DU Batch 2024–2028</span>
+                </div>
+              </div>
+
+              <!-- Square 1:1 Anchor for -45deg Diagonal Crease -->
+              <div class="absolute top-0 inset-x-0 aspect-square" style="transform-style: preserve-3d;">
+                <div style="position: absolute; inset: 0; transform-origin: 50% 0%; transform: rotate(-45deg); transform-style: preserve-3d;">
+                  <div
+                    id="flap-tr"
+                    class="will-change-transform"
+                    style="position: absolute; inset: 0; transform-origin: 50% 0%; transform-style: preserve-3d;"
+                  >
+                    <div style="position: absolute; inset: 0; transform-origin: 50% 0%; transform: rotate(45deg); transform-style: preserve-3d;">
+                      <!-- Front Face: Top-Right Corner of Photo -->
+                      <div
+                        class="absolute inset-0 border-t border-r border-ink rounded-tr-[6px] overflow-hidden"
+                        style="backface-visibility: hidden; clip-path: polygon(50% 0%, 100% 0%, 100% 50%);"
+                      >
+                        <img src="/profile.jpg" alt="" class="w-full h-[105%] object-cover object-top" />
+                      </div>
+                      <!-- Back Face: Crisp Paper Underside revealed when folded over (-172deg) -->
+                      <div
+                        class="absolute inset-0"
+                        style="backface-visibility: hidden; transform-origin: 50% 50%; transform: rotateY(180deg); clip-path: polygon(0% 0%, 50% 0%, 0% 50%); background: linear-gradient(135deg, #f4f4ee 0%, #deddd3 78%, #cccbc0 100%); box-shadow: inset 0 0 0 1px rgba(23,23,7,0.35);"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
